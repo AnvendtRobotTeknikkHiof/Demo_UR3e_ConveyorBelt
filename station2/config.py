@@ -18,7 +18,7 @@ TICKS_PER_M = 1676.0      # tools/calibrate.py 2026-11-02 (1683, 1672, 1674)
 # it up itself): decoder type 1 = quadrature, 2 = rise and fall on A, 3 = rising, 4 = falling;
 # inputs A and B are pins 8-11. Check these against the installation screen.
 ENCODER_TYPE, ENCODER_A, ENCODER_B = 1, 8, 9
-BELT_VOLTS = 1.0          # 17.6 cm/s on 2026-11-02
+BELT_VOLTS = 0.8          # 17.6 cm/s on 2026-11-02
 BELT_DIRECTION = "p[-0.0247, 0.9997, -0.0038, 0, 0, 0]"   # in base, towards the belt end
 START_PAUSE_S = 0.2       # between conveyor_stop Low and the start pulse (else it may not start)
 MIN_TICK_RATE = 20        # ticks/s; slower while the belt runs = encoder not counting

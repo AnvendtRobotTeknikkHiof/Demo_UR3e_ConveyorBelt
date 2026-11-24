@@ -18,12 +18,11 @@ import sys
 import threading
 import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(HERE, "station1"), os.path.join(HERE, "station2")]
-import config as station2_config                     # noqa: E402
-from omron import ARCL, HOST, PORT, PASSWORD         # noqa: E402
-from station1 import get_cylinder, pick_object       # noqa: E402
-from station2 import Station2, StationError          # noqa: E402
+
+from omron import ARCL, HOST, PORT, PASSWORD
+from station1.station1 import get_cylinder, pick_object
+from station2 import config as station2_config
+from station2.station2 import Station2, StationError
 
 ITEMS = 4                 # cylinders in the loop, max 6 (the 2x3 board)
 ROUTE_TO_2 = "Route1"     # MobilePlanner route station1 -> station2

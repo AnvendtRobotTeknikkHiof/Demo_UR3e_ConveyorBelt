@@ -2,7 +2,7 @@ import math
 import rtde_control
 import socket
 
-from robotiq_gripper import RobotiqGripper
+from .robotiq_gripper import RobotiqGripper
 
 ROBOT_IP = "158.39.162.177"
 CAMERA_IP = "158.39.162.190"
@@ -50,64 +50,64 @@ def get_cylinder():
 def camera_to_robot(x_camera, y_camera):
     """Kamera-X/Y i mm → robot-X/Y i meter."""
     x_mm = (
-        -0.0595043698446115 * x_camera
-        -1.046699179110458 * y_camera
-        -584.0207627223303
+        -0.0791247634 * x_camera
+        -1.0666737228 * y_camera
+        -578.6051916691
     )
 
     y_mm = (
-        0.9054482347611532 * x_camera
-        -0.01451470359260307 * y_camera
-        -175.39126597137064
+        1.0147659773 * x_camera
+        -0.0368430408 * y_camera
+        -230.1471779448
     )
 
     return x_mm / 1000, y_mm / 1000
 
 
 OVER_OMRON_POSE = [
-    -0.5183033478625491,
-     0.04600417002394193,
-     0.008722267552653429,
-    -0.05470447921501878,
-     0.026886813090100135,
-    -0.6282089257936256,
+    -0.4650204633800248,
+     0.016625339140286795,
+     0.17755381909601992,
+     2.134618307003549,
+     2.2804875016277593,
+    -0.09191418217907592,
 ]
 
 OVER_OMRON_Q = [
-    -2.9648402372943323,
-    -2.488467355767721,
-    -0.404511958360672,
-    -1.7625190220274867,
-     1.5555108785629272,
-     0.09653719514608383,
+     3.3656558990478516,
+    -2.3018537960448207,
+    -0.38927459716796875,
+    -1.9792348347105921,
+     1.6141161918640137,
+     0.15958340466022491,
 ]
-
 
 ABOVE_BELT_Q = [
-    -4.747911993657247,
-    -2.55429806331777,
-    -0.17803335189819336,
-    -1.9885031185545863,
-     1.5480715036392212,
-     0.025402018800377846,
+    1.3437376022338867,
+    -2.733847280541891,
+    0.24566537538637334,
+    -2.207254549066061,
+    1.5564402341842651,
+    1.345993161201477
 ]
 
+
 ABOVE_BELT_POSE = [
-     0.15578439567215654,
-     0.4726478239195613,
-     0.022181445189910554,
-    -0.04235559832350234,
-    -0.008310910090086963,
-    -2.340453529781162,
+    0.2388462659511113,
+    0.4393824241576029,
+    0.1270328099694973,
+    -2.207654933366616,
+    2.2098259446338457,
+    -0.002185313946462375
 ]
 
 PLACE_BELT_POSE = [
-     0.15579521719690453,
-    0.47267070021945334,
-    -0.07738163086626465,
-    -0.04232684164967558,
-    0.00820371887823487,
-    2.340435163542522
+    0.22979389509768283,
+    0.4354531201053143,
+    0.01516989030691851,
+    -2.2075389742052587,
+    2.2099637508251337,
+    -0.0021735930346070743
 ]
 
 def pick_object(x_camera, y_camera, decision):
@@ -124,9 +124,11 @@ def pick_object(x_camera, y_camera, decision):
     above[1] = y_robot
 
     pick = above.copy()
-    pick[2] = -0.047  # Plukkhøyde: −47 mm
+    pick[2] = 44.929 / 1000  # 0.044929 meter
+
     lift = pick.copy()
     lift[2] = 0.121
+
 
     if pick[2] >= above[2]:
         raise ValueError("Plukkhøyden må være under tilnærmingshøyden.")
@@ -139,14 +141,7 @@ def pick_object(x_camera, y_camera, decision):
         gripper.connect(ROBOT_IP, 63352)
         gripper_connected = True
 
-        # 125 Hz: at the default 500 Hz the robot closes the connection after ~1 s on macOS
         controller = rtde_control.RTDEControlInterface(ROBOT_IP, 125.0)
-
-        # Far out on the Omron the arm can't reach 121 mm up with the gripper straight down:
-        # lift as high as it can there, but never lower than the approach height.
-        while lift[2] > above[2] and not controller.getInverseKinematicsHasSolution(lift, OVER_OMRON_Q):
-            lift[2] = max(lift[2] - 0.01, above[2])
-        print(f"Løftehøyde: {lift[2] * 1000:.0f} mm")
 
         targets = [
             ("Over sylinderen", above, OVER_OMRON_Q),
@@ -191,7 +186,7 @@ def pick_object(x_camera, y_camera, decision):
         if not controller.moveL(above, 0.06, 0.05):
             raise RuntimeError("Bevegelsen over sylinderen mislyktes.")
 
-        print("4. Senker til Z = −74 mm")
+        print(f"4. Senker til Z = {pick[2] * 1000:.3f} mm")
         if not controller.moveL(pick, 0.7, 0.03):
             raise RuntimeError("Senkingen mislyktes.")
 
@@ -210,10 +205,9 @@ def pick_object(x_camera, y_camera, decision):
         if not controller.moveL(lift, 0.05, 0.03):
             raise RuntimeError("Det vertikale løftet fra plukkstedet mislyktes.")
 
-        print("7. Kjører over transportbåndet")
-        # Denne leddbanen må være kontrollert for klaring.
+        print("7. Kjører fra veipunktet over Omron til over transportbåndet")
         if not controller.moveJ(ABOVE_BELT_Q, 1.0, 0.20):
-            raise RuntimeError("Bevegelsen over båndet mislyktes.")
+            raise RuntimeError("Bevegelsen over transportbåndet mislyktes.")
 
         print("8. Senker sylinderen til båndet")
         if not controller.moveL(PLACE_BELT_POSE, 0.10, 0.03):
@@ -247,7 +241,7 @@ def pick_object(x_camera, y_camera, decision):
 
 def main():
     completed = 0
-    max_cycles = 10  # Grense under første test.
+    max_cycles = 4  # Grense under første test.
 
     for _ in range(max_cycles):
         print("\nSjekker Omron etter en sylinder …")
@@ -270,9 +264,6 @@ def main():
         print(f"Sylinder {completed} ferdig plassert.")
 
         # Neste runde tar et nytt bilde etter fullført plassering.
-
-    print("Testgrensen er nådd. Programmet stopper.")
-
 
 if __name__ == "__main__":
     main()

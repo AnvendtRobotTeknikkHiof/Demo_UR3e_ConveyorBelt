@@ -8,8 +8,7 @@ import http.client
 import json
 import time
 
-import config
-
+from . import config
 
 class SensorReader:
     """Reads all sensors with one HTTP request (~73 ms) over a kept-open connection."""
