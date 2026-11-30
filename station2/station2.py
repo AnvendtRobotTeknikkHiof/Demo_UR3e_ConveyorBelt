@@ -22,7 +22,7 @@ from collections import deque
 import rtde.rtde as rtde
 
 from . import config
-from .iolink import Edge, SensorReader
+from .iolink import Edge, SensorDataError, SensorReader
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSES_FILE = os.path.join(HERE, "poses.json")
@@ -32,9 +32,12 @@ FORWARD, STOP = 1, 3          # belt commands
 BELT_TO_BOARD, BOARD_TO_OMRON, HOME = 1, 2, 3   # job types
 PARKED = 1e9                  # a start tick the encoder never reaches
 STOP_BITS = 0b11100000        # standard digital outputs 5 (fwd), 6 (bwd), 7 (stop)
+STOP_OUTPUT = 1 << 7
+BELT_COMMAND_TIMEOUT_S = 3
 
-OUTPUTS = ["timestamp", "runtime_state", "robot_mode", "safety_mode",
-           "output_double_register_24"] + [f"output_int_register_{n}" for n in (24, 26, 27, 28, 29)]
+OUTPUTS = ["timestamp", "runtime_state", "robot_mode", "safety_mode", "actual_digital_output_bits",
+           "output_double_register_24", "output_double_register_25"] + [
+               f"output_int_register_{n}" for n in (24, 26, 27, 28, 29, 30, 31)]
 INPUTS = [f"input_int_register_{n}" for n in (25, 26, 27, 28, 29, 30, 31)] \
     + [f"input_double_register_{n}" for n in (24, 25, 27)] \
     + ["standard_digital_output_mask", "standard_digital_output"]
@@ -59,7 +62,11 @@ class Link:
             raise StationError("RTDE input registers are in use by another program")
         self.con.send_start()
         self.state = self.con.receive()
+        if self.state is None:
+            self.con.disconnect()
+            raise StationError(f"station2: no RTDE data from {host} after connecting.")
         self.ticks = deque(maxlen=250)
+        self.failure = None
         self.alive = True
         self.lock = threading.Lock()
         self.thread = threading.Thread(target=self._receive, daemon=True)
@@ -69,14 +76,24 @@ class Link:
         while self.alive:
             try:
                 s = self.con.receive()
-            except rtde.RTDEException:
-                self.alive = False        # check_running() reports it
+                if s is None:
+                    raise TimeoutError("No RTDE data received within the socket timeout.")
+            except (OSError, rtde.RTDEException) as exc:
+                self.connection_lost(exc)
                 return
-            if s is None:
-                continue
             self.state = s
             if hasattr(s, "output_double_register_24"):
                 self.ticks.append((time.monotonic(), s.output_double_register_24))
+
+    def connection_lost(self, exc):
+        if self.failure is None:
+            self.failure = exc
+        self.alive = False
+
+    def check_connected(self):
+        if not self.alive:
+            raise StationError(f"station2: RTDE connection lost ({self.failure or 'connection closed'})."
+                               " Verify the belt is stopped on the pendant.") from self.failure
 
     def start_heartbeat(self):
         """After every input has a value: the robot stops the belt when this goes quiet
@@ -87,16 +104,23 @@ class Link:
         n = 0
         while self.alive:
             n += 1
-            self.send(input_int_register_31=n)
+            try:
+                self.send(input_int_register_31=n)
+            except StationError:
+                return   # check_connected() reports the failure in the main workflow
             time.sleep(0.1)
 
     def send(self, **values):
         with self.lock:
-            if not self.alive:        # closed: a thread still stopping must not send
-                return
+            self.check_connected()
             for name, value in values.items():
                 setattr(self.inp, name, value)
-            self.con.send(self.inp)
+            try:
+                if not self.con.send(self.inp):
+                    raise ConnectionError("RTDE write was not delivered.")
+            except (OSError, rtde.RTDEException) as exc:
+                self.connection_lost(exc)
+                self.check_connected()
 
     def tick_at(self, t):
         """Tick at laptop time t, interpolated (t within the last 2 s)."""
@@ -152,6 +176,7 @@ class Station2:
         end, last = time.monotonic() + 15, None
         while time.monotonic() < end:
             time.sleep(0.2)
+            self.link.check_connected()
             s = self.link.state
             if s.runtime_state == PLAYING and last is not None and s.output_int_register_24 > last:
                 print("Robot program runs.")
@@ -160,12 +185,12 @@ class Station2:
         raise StationError("The program did not start: Remote mode? Look at the Log tab")
 
     def stop(self):
-        dashboard("stop")
+        # If RTDE is down, leave the robot-side belt watchdog running.
         self.stop_belt_directly()
+        dashboard("stop")
 
     def check_running(self):
-        if not self.link.alive:
-            raise StationError("Lost the RTDE connection to the robot. Stop the belt on the pendant.")
+        self.link.check_connected()
         s = self.link.state
         if s.runtime_state != PLAYING:
             self.stop_belt_directly()
@@ -175,11 +200,19 @@ class Station2:
 
     # ---- belt ----
 
+    def belt_is_moving(self):
+        self.link.check_connected()
+        state = self.link.state
+        return (state.runtime_state == PLAYING
+                and state.output_int_register_26 == self.seq
+                and not state.actual_digital_output_bits & STOP_OUTPUT
+                and self.link.tick_rate() >= config.MIN_TICK_RATE)
+
     def belt(self, cmd, wait=False):
         """Ask the robot to run (FORWARD) or STOP the belt. wait: until it has done it."""
         self.seq += 1
         self.link.send(input_int_register_25=cmd, input_int_register_26=self.seq)
-        end = time.monotonic() + 3
+        end = time.monotonic() + BELT_COMMAND_TIMEOUT_S
         while wait and self.link.state.output_int_register_26 != self.seq:
             self.check_running()
             if time.monotonic() > end:
@@ -188,7 +221,7 @@ class Station2:
 
     def stop_belt_directly(self):
         """conveyor_stop High without the robot program (it may have stopped)."""
-        self.link.send(standard_digital_output_mask=STOP_BITS, standard_digital_output=1 << 7)
+        self.link.send(standard_digital_output_mask=STOP_BITS, standard_digital_output=STOP_OUTPUT)
         time.sleep(0.1)
         self.link.send(standard_digital_output_mask=0)
 
@@ -210,50 +243,78 @@ class Station2:
             time.sleep(0.05)
         return self.link.state
 
-    def fill_board(self, x):
-        """Pick x items from the belt onto the board. Several may be on the belt at once;
-        when the robot is busy and the next item gets close, the belt pauses (the encoder
-        stops too, so every item's position stays right)."""
+    def prepare_board(self):
+        """Measure the empty belt before station1 puts anything on it."""
         if self.empty is None:
-            self.empty = self.sensors.baseline()    # S1 must see an empty belt now
+            self.check_running()
+            try:
+                baseline, _ = self.read_with_sensor_retry(self.sensors.baseline)
+            except SensorDataError as exc:
+                raise StationError(f"IO-Link baseline failed: {exc}. Belt stopped.") from exc
+            self.check_running()
+            self.empty = baseline
+
+    def fill_board(self, x, *, confirmations=None):
+        """Fill x board slots. With a confirmation queue, report 0 once the belt moves,
+        then each completed placement, and raise on any missed transfer."""
+        self.prepare_board()
         s1_m = config.SENSORS[config.TRIGGER][1]
         edge = Edge(self.empty[config.TRIGGER])
         on_belt, queue, active = [], deque(), None  # items: {"s1": tick, "start": tick}
-        placed, running = 0, False
+        placed, run_requested = 0, False
+        belt_reported = False
         try:
             while placed < x:
+                motion_confirmed = False
                 t, values, paused = self.read_sensors()
                 if paused:
-                    running = False
+                    run_requested = False
                 self.check_running()
                 s = self.link.state
                 tick = s.output_double_register_24
                 passed = edge.update(self.link.tick_at(t), values[config.TRIGGER])
                 if passed:
                     k, readings, nearest = passed       # k: tick at the item's centre
-                    if readings < 3 or nearest > config.CENTRED_MAX_CM:
-                        self.belt(STOP)
-                        running = False
-                        self.ask(f">>> Item off the middle of the belt ({nearest} cm). Take it off,"
-                                 " press Enter ... ")
+                    if nearest > config.CENTRED_MAX_CM:
+                        if confirmations is not None:
+                            raise StationError(f"station2: cylinder off the middle of the belt ({nearest} cm).")
+                        self.belt(STOP, wait=True)
+                        run_requested = False
+                        self.ask(f">>> Item off the middle of the belt ({nearest} cm)."
+                                 " Take it off, press Enter ... ")
                     else:
                         item = {"s1": k, "start": k + (config.PICK_M - s1_m + config.OFFSET_MM
                                                        / 1000) * config.TICKS_PER_M}
                         on_belt.append(item)
                         queue.append(item)
-                        print(f"Item seen by {config.TRIGGER} ({len(on_belt)} on the belt)")
+                        print(f"Item seen by {config.TRIGGER} ({readings} sensor samples,"
+                              f" {len(on_belt)} on the belt)")
 
                 if active and s.output_int_register_29 == active["job"] and "held" not in active:
                     active["held"] = s.output_int_register_28 == 2
+                    start_error_mm = (s.output_double_register_25 - active["start"]) * 1000 / config.TICKS_PER_M
+                    print(f"  pick {active['job']}: tracking started {start_error_mm:+.1f} mm from"
+                          f" planned tick; gripper OBJ at close={s.output_int_register_30},"
+                          f" after lift={s.output_int_register_28}")
                     if active["held"]:
                         if active in on_belt:
                             on_belt.remove(active)
                     else:
-                        print("  missed: the item stays on the belt")
+                        failure = ("lost grip during the lift" if s.output_int_register_30 == 2
+                                   else "missed: no grip confirmed when the fingers closed")
+                        if confirmations is not None:
+                            raise StationError(f"station2: cylinder {placed + 1} {failure}.")
+                        print(f"  {failure}")
                 if active and s.output_int_register_27 == active["job"]:
-                    if s.output_int_register_28 == 2:     # checked again at the board slot
+                    if s.output_int_register_29 == active["job"] and s.output_int_register_28 == 2:
                         placed += 1
                         print(f"  on the board: {placed} of {x}")
+                        if placed == x:
+                            break
+                        if confirmations is not None:
+                            confirmations.put(placed)
+                    elif confirmations is not None:
+                        raise StationError(f"station2: cylinder {placed + 1} was not confirmed at the board slot.")
                     elif active.get("held"):
                         print("  dropped on the way to the board: take it away")
                     active = None
@@ -261,61 +322,98 @@ class Station2:
                     active = queue.popleft()
                     active["job"] = self.send_job(BELT_TO_BOARD, active["start"], board=placed)
 
-                # pause only while the robot works on an item: a robot still waiting for
-                # its start tick needs the belt to move
-                close = queue and active and tick >= active["start"] \
-                    and queue[0]["start"] - tick < config.PAUSE_LEAD_M * config.TICKS_PER_M
-                if running and close:
-                    self.belt(STOP)
-                    running = False
-                    print("  belt paused: the robot is busy and the next item is close")
-                elif not running and not close:
+                lead_ticks = config.PAUSE_LEAD_M * config.TICKS_PER_M
+                preparing = active and s.output_int_register_31 != active["job"]
+                preparing_close = preparing and active["start"] - tick < lead_ticks
+                next_close = queue and active and tick >= active["start"] \
+                    and queue[0]["start"] - tick < lead_ticks
+                pause_for_robot = preparing_close or next_close
+                if run_requested and pause_for_robot:
+                    self.belt(STOP, wait=True)
+                    run_requested = False
+                    print("  belt paused: an item is near its start tick and the robot is busy")
+                elif not run_requested and not pause_for_robot:
                     self.belt(FORWARD)
-                    running, t_run = True, time.monotonic()
-                    print("  belt running")
-                if running and time.monotonic() - t_run > config.ENCODER_GRACE_S \
-                        and self.link.tick_rate() < config.MIN_TICK_RATE:
-                    raise StationError("The belt runs but the encoder does not count")
+                    run_requested, t_command = True, time.monotonic()
+                    start_tick = tick
+                    t_ack, motion_seen = None, False
+                    print(f"  belt start requested (command {self.seq})")
+                elif run_requested:
+                    now = time.monotonic()
+                    if s.output_int_register_26 != self.seq:
+                        if now - t_command > BELT_COMMAND_TIMEOUT_S:
+                            raise StationError(f"Robot did not acknowledge belt start (command {self.seq}).")
+                    else:
+                        if s.actual_digital_output_bits & STOP_OUTPUT:
+                            raise StationError(f"Belt stop output DO7 is active after start command {self.seq}.")
+                        if t_ack is None:
+                            t_ack = now
+                        tick_rate = self.link.tick_rate()
+                        if tick > start_tick and tick_rate >= config.MIN_TICK_RATE:
+                            motion_confirmed = True
+                            if not motion_seen:
+                                print("  belt movement confirmed by the encoder")
+                                motion_seen = True
+                        elif now - t_ack > config.ENCODER_GRACE_S:
+                            if motion_seen:
+                                raise StationError("Encoder no longer confirms forward belt movement."
+                                                   f" Rate: {tick_rate:.1f} ticks/s.")
+                            raise StationError("Encoder did not confirm forward belt movement after start."
+                                               f" DO7 is inactive. Rate: {tick_rate:.1f} ticks/s.")
                 for item in on_belt:
                     if item is active and "held" not in active:
                         continue          # the robot follows it down the belt; its grip check decides
                     if s1_m + (tick - item["s1"]) / config.TICKS_PER_M >= config.END_M:
-                        self.belt(STOP)
-                        running = False
+                        if confirmations is not None:
+                            raise StationError("station2: a cylinder reached the belt end without being picked.")
+                        self.belt(STOP, wait=True)
+                        run_requested = False
                         self.ask(">>> An item reached the belt end without being picked. Take it"
                                  " off, press Enter ... ")
                         on_belt.remove(item)
                         if item in queue:
                             queue.remove(item)
                         break
+                if confirmations is not None and motion_confirmed and not belt_reported:
+                    confirmations.put(0)
+                    belt_reported = True
         finally:
-            self.belt(STOP)
+            if self.link.alive:
+                self.belt(STOP)
         left = len(on_belt) + (edge.t_in is not None)       # + one in front of S1 now
         if left:
+            if confirmations is not None:
+                raise StationError(f"station2: {left} unexpected cylinder(s) still on the belt.")
             print(f"  {x} on the board, done. {left} more item(s) still on the belt: take them off")
+        if confirmations is not None:
+            confirmations.put(placed)
         return placed
 
     def read_sensors(self):
         """(time, readings, paused). When the IO-Link master doesn't answer (network hiccup),
         the belt pauses and the read is retried for SENSOR_RETRY_S; positions stay right
         because the encoder stops with the belt."""
+        (t, values), paused = self.read_with_sensor_retry(self.sensors.read)
+        return t, values, paused
+
+    def read_with_sensor_retry(self, read):
         try:
-            return (*self.sensors.read(), False)
+            return read(), False
         except (OSError, http.client.HTTPException):
             pass
-        self.belt(STOP)
+        self.belt(STOP, wait=True)
         print(f"  sensors not answering: belt paused, retrying for {config.SENSOR_RETRY_S} s")
         end = time.monotonic() + config.SENSOR_RETRY_S
         while True:
             self.check_running()
             try:
-                t, values = self.sensors.read()
+                result = read()
                 print("  sensors back")
-                return t, values, True
-            except (OSError, http.client.HTTPException):
+                return result, True
+            except (OSError, http.client.HTTPException) as exc:
                 if time.monotonic() > end:
-                    raise StationError(f"No answer from the IO-Link master ({config.IOLINK_HOST})"
-                                       f" for {config.SENSOR_RETRY_S} s. Belt stopped.")
+                    raise StationError(f"IO-Link read failed after {config.SENSOR_RETRY_S} s of retries."
+                                       f" Last error: {exc}. Belt stopped.") from exc
                 time.sleep(0.2)
 
     def board_to_omron(self, n):

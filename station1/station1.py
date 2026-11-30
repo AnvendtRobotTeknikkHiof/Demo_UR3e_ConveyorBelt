@@ -19,16 +19,16 @@ def get_cylinder():
                 line = stream.readline(4096)
 
     if not line:
-        raise ConnectionError("Kameraet lukket forbindelsen uten resultat.")
+        raise ConnectionError("The camera closed the connection without a result")
 
     if not line.endswith(b"\n"):
-        raise ValueError("Ufullstendig eller for langt kameraresultat.")
+        raise ValueError("Incomplete or overly long camera result.")
 
     response = line.decode("ascii").strip()
-    print("Svar fra kamera:", response)
+    print("Response from camera", response)
 
     if not (response.startswith("(") and response.endswith(")")):
-        raise ValueError(f"Uventet kameraformat: {response}")
+        raise ValueError(f"Unexpected camera-format: {response}")
 
     x_text, y_text, decision_text = response[1:-1].split(",")
 
@@ -40,10 +40,10 @@ def get_cylinder():
         return None
 
     if decision != 1:
-        raise RuntimeError(f"Kameraet rapporterte status {decision}.")
+        raise RuntimeError(f"Camera reported status {decision}.")
 
     if not all(math.isfinite(v) for v in (x_camera, y_camera)):
-        raise ValueError("Ugyldige kamerakoordinater.")
+        raise ValueError("Invalid camera-coordinates")
 
     return x_camera, y_camera
 
@@ -65,22 +65,24 @@ def camera_to_robot(x_camera, y_camera):
 
 
 OVER_OMRON_POSE = [
-    -0.4650204633800248,
-     0.016625339140286795,
-     0.17755381909601992,
-     2.134618307003549,
-     2.2804875016277593,
-    -0.09191418217907592,
+    -0.4824265489325402,
+    0.13379673875754,
+    0.1252543309912533,
+    -3.1171032742055313,
+    -0.10335468407691768,
+    0.013541815871586557
 ]
 
+
 OVER_OMRON_Q = [
-     3.3656558990478516,
-    -2.3018537960448207,
-    -0.38927459716796875,
-    -1.9792348347105921,
-     1.6141161918640137,
-     0.15958340466022491,
+    3.147784948348999,
+    -2.7340575657286585,
+    0.23809463182558233,
+    -2.204583784142965,
+    1.5446803569793701,
+    1.511902928352356
 ]
+
 
 ABOVE_BELT_Q = [
     1.3437376022338867,
@@ -112,10 +114,10 @@ PLACE_BELT_POSE = [
 
 def pick_object(x_camera, y_camera, decision):
     if decision != 1:
-        raise ValueError("Kameraet fant ikke sylinderen.")
+        raise ValueError("Camera didn't find a cylinder")
 
     if not all(math.isfinite(v) for v in (x_camera, y_camera)):
-        raise ValueError("Ugyldige kamerakoordinater.")
+        raise ValueError("Invalid camera-coordinates.")
 
     x_robot, y_robot = camera_to_robot(x_camera, y_camera)
 
@@ -129,9 +131,8 @@ def pick_object(x_camera, y_camera, decision):
     lift = pick.copy()
     lift[2] = 0.121
 
-
-    if pick[2] >= above[2]:
-        raise ValueError("Plukkhøyden må være under tilnærmingshøyden.")
+    if not pick[2] < lift[2] <= above[2]:
+        raise ValueError("The lifting height must be greater than the picking height and at most equal to the approach height.")
 
     gripper = RobotiqGripper()
     controller = None
@@ -143,83 +144,81 @@ def pick_object(x_camera, y_camera, decision):
 
         controller = rtde_control.RTDEControlInterface(ROBOT_IP, 125.0)
 
+        if not controller.isProgramRunning():
+            raise RuntimeError("The RTDE control script is not running.")
+
+        # Behold mest mulig klaring ved innkjøring, med løftehøyden som nedre grense.
+        while above[2] > lift[2] and not controller.getInverseKinematicsHasSolution(
+            above, OVER_OMRON_Q
+        ):
+            above[2] = max(above[2] - 0.010, lift[2])
+
         targets = [
-            ("Over sylinderen", above, OVER_OMRON_Q),
-            ("Plukk", pick, OVER_OMRON_Q),
-            ("Løft rett opp fra plukkstedet", lift, OVER_OMRON_Q),
-            ("Over båndet", ABOVE_BELT_POSE, ABOVE_BELT_Q),
-            ("Plassering", PLACE_BELT_POSE, ABOVE_BELT_Q),
+            ("Above the cylinder", above, OVER_OMRON_Q),
+            ("Pick", pick, OVER_OMRON_Q),
+            ("Picking up straight from the pick up location", lift, OVER_OMRON_Q),
+            ("Above the conveyor belt", ABOVE_BELT_POSE, ABOVE_BELT_Q),
+            ("Placing the cylinder on the belt", PLACE_BELT_POSE, ABOVE_BELT_Q),
         ]
 
         for name, pose, q_near in targets:
+            x_mm, y_mm, z_mm = (value * 1000 for value in pose[:3])
+            target = f"{name} (X={x_mm:.3f}, Y={y_mm:.3f}, Z={z_mm:.3f} mm)"
             if not controller.getInverseKinematicsHasSolution(pose, q_near):
-                raise RuntimeError(f"{name}: Ingen kinematisk løsning.")
+                raise RuntimeError(f"{target}: No kinematic solution was found")
 
             if not controller.isPoseWithinSafetyLimits(pose):
-                raise RuntimeError(f"{name}: Utenfor sikkerhetsgrensene.")
+                raise RuntimeError(f"{target}: Outside the security perimeters.")
 
-        if not controller.isProgramRunning():
-            raise RuntimeError("RTDE-kontrollskriptet kjører ikke.")
-
-        # Kontroller begge målposene før bevegelse.
-        for name, pose in [("Over sylinderen", above), ("Plukk", pick)]:
-            if not controller.getInverseKinematicsHasSolution(
-                pose, OVER_OMRON_Q
-            ):
-                raise RuntimeError(f"{name}: Ingen kinematisk løsning.")
-
-            if not controller.isPoseWithinSafetyLimits(pose):
-                raise RuntimeError(f"{name}: Utenfor sikkerhetsgrensene.")
-
-        print("1. Aktiverer og åpner griperen")
+        print("1. Activates and opens the gripper")
         gripper.activate(auto_calibrate=False)
         _, status = gripper.move_and_wait_for_pos(0, 40, 30)
 
         if status != RobotiqGripper.ObjectStatus.AT_DEST:
-            raise RuntimeError("Griperen kunne ikke åpne helt.")
+            raise RuntimeError("The gripper could not open fully.")
 
-        print("2. Kjører til over_omron")
-        if not controller.moveJ(OVER_OMRON_Q, 1.0, 0.20):
-            raise RuntimeError("Bevegelsen til over_omron mislyktes.")
+        print("2. Going to OVER-OMRON")
+        if not controller.moveJ(OVER_OMRON_Q, 1.5, 0.20):
+            raise RuntimeError("The movement to OVER_OMRON failed.")
 
-        print("3. Kjører over sylinderen")
+        print(f"3. Going over the cylinder of Z = {above[2] * 1000:.3f} mm")
         if not controller.moveL(above, 0.06, 0.05):
-            raise RuntimeError("Bevegelsen over sylinderen mislyktes.")
+            raise RuntimeError("The movement across the cylinder failed.")
 
-        print(f"4. Senker til Z = {pick[2] * 1000:.3f} mm")
+        print(f"4. Lowering to Z = {pick[2] * 1000:.3f} mm")
         if not controller.moveL(pick, 0.7, 0.03):
-            raise RuntimeError("Senkingen mislyktes.")
+            raise RuntimeError("Lowering failed.")
 
-        print("5. Lukker griperen")
+        print("5. Closing the gripper")
         position, status = gripper.move_and_wait_for_pos(255, 40, 30)
-        print("Griperposisjon:", position, "Status:", status)
+        print("Gripper-position:", position, "Status:", status)
 
         # Status 2: fingrene stoppet mot noe under lukking.
         if status != RobotiqGripper.ObjectStatus.STOPPED_INNER_OBJECT:
             raise RuntimeError(
-                "Ingen forventet objektregistrering under lukking. "
-                "Avbryter uten å løfte."
+                "No object detection expected during closing. "
+                "Aborting without lifting."
             )
 
-        print("6. Løfter sylinderen rett opp ved plukkstedet")
+        print("6. Lifts the cylinder straight up at the pick-up location")
         if not controller.moveL(lift, 0.05, 0.03):
-            raise RuntimeError("Det vertikale løftet fra plukkstedet mislyktes.")
+            raise RuntimeError("The vertical lift from the picking location failed.")
 
-        print("7. Kjører fra veipunktet over Omron til over transportbåndet")
-        if not controller.moveJ(ABOVE_BELT_Q, 1.0, 0.20):
-            raise RuntimeError("Bevegelsen over transportbåndet mislyktes.")
+        print("7. Moves from the waypoint above the Omron to a position above the conveyor belt")
+        if not controller.moveJ(ABOVE_BELT_Q, 1.5, 0.20):
+            raise RuntimeError("The movement across the conveyor belt failed.")
 
-        print("8. Senker sylinderen til båndet")
+        print("8. Lowers the cylinder onto the belt")
         if not controller.moveL(PLACE_BELT_POSE, 0.10, 0.03):
-            raise RuntimeError("Senkingen til båndet mislyktes.")
+            raise RuntimeError("The lowering on the belt failed.")
 
-        print("9. Åpner griperen")
+        print("9. Opening the gripper")
         _, status = gripper.move_and_wait_for_pos(0, 40, 30)
 
         if status != RobotiqGripper.ObjectStatus.AT_DEST:
-            raise RuntimeError("Griperen åpnet ikke som forventet.")
+            raise RuntimeError("Gripper couldn't open as expected")
 
-        print("10. Løfter griperen fra båndet")
+        print("10. Lifting the gripper from the belt")
         if not controller.moveL(ABOVE_BELT_POSE, 0.10, 0.03):
             raise RuntimeError("Tilbaketrekkingen fra båndet mislyktes.")
 
@@ -244,24 +243,24 @@ def main():
     max_cycles = 4  # Grense under første test.
 
     for _ in range(max_cycles):
-        print("\nSjekker Omron etter en sylinder …")
+        print("\nChecking Omron for a cylinger …")
         cylinder = get_cylinder()
 
         if cylinder is None:
             print(
-                f"Kameraet finner ingen flere sylindere. "
-                f"Fullførte sekvenser: {completed}."
+                f"Camera couldn't find any cylinders "
+                f"Completed sequences: {completed}."
             )
             return
 
         x_camera, y_camera = cylinder
-        print(f"Sylinder funnet: X={x_camera}, Y={y_camera}")
+        print(f"Cylinder found: X={x_camera}, Y={y_camera}")
 
         # Må inkludere både plukking og plassering på båndet.
         pick_object(x_camera, y_camera, decision=1)
 
         completed += 1
-        print(f"Sylinder {completed} ferdig plassert.")
+        print(f"Cylinder {completed} positioned")
 
         # Neste runde tar et nytt bilde etter fullført plassering.
 

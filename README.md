@@ -17,20 +17,19 @@ on the Omron, puts it on the belt     board -> Omron tray (2x2)
 
 One round (the Omron starts at station1, loaded with `ITEMS` cylinders):
 1. station2 starts picking from the belt onto its temp board (in a background thread).
-2. station1 picks every cylinder off the Omron onto the belt until its camera sees none.
-   Before each one it waits until the belt has moved `PLACE_GAP_M` since the last, so it
-   never places on top of the previous cylinder.
-3. The Omron drives `Route1` to station2.
-4. When all `ITEMS` are on the board, station2 moves them to the Omron.
+2. station1 waits for encoder-confirmed belt movement and at least 15 cm of travel since
+   its previous placement. It can feed while station2 is picking.
+3. Once all `ITEMS` are on the board, the Omron drives `Route1` to station2.
+4. station2 moves the cylinders from the board to the Omron.
 5. The Omron drives `Route2` back to station1.
 
-A count that doesn't match `ITEMS` stops everything (belt, station2's program, the Omron)
-with a message: a cylinder is missing or was dropped, and needs a look.
+A failed transfer, a missing confirmation, or a count that differs from `ITEMS` aborts the
+round and stops the belt, station2's program, and the Omron.
 
 ## Files
 | Path | What |
 |---|---|
-| `main.py` | the whole loop; settings at the top: `ITEMS`, route names, `PLACE_GAP_M` |
+| `main.py` | the whole loop; settings at the top: `ITEMS`, route names, `TRANSFER_TIMEOUT_S` |
 | `omron.py` | ARCL client: `run_route(name)`, `goto(goal)`, `status()` |
 | `station1/station1.py` | UR3e#1: `get_cylinder()` (PIM60 #1), `pick_object(x, y, 1)` (ur_rtde) |
 | `station1/robotiq_gripper.py` | Robotiq gripper over port 63352, used by station1 |
@@ -74,11 +73,17 @@ The PC must be on the lab network (not a phone hotspot).
 Both pendants in **Remote** mode.
 ```
 python main.py                           the loop, until Ctrl+C
-python main.py 1                         one round
+python main.py 1                         one round with overlapping belt transfers
+python main.py 1 --wait-for-pick          wait for each placement on the board
 ```
+`--no-wait-for-pick` explicitly selects the default mode. The Omron waits for all
+placements on the board in either mode, and a station2 fault aborts the round.
+
 Each part on its own:
 ```
 python omron.py                          Route1, then Route2
+python omron_route_test.py --status-only check the Omron status and active map routes
+python omron_route_test.py               test Route1 alone and log status every five seconds
 python station1/station1.py              station1 unloads the Omron (max 10)
 python station2/station2.py start        send station2's program, arm above the belt
 python station2/station2.py run 4        4 items: belt -> board, Enter, board -> Omron
@@ -112,7 +117,8 @@ Registers (24-47; 0-23 belong to fieldbus/PLC):
 | int 28 | job type: 1 belt→board, 2 board→Omron, 3 home | int 27 | last job done |
 | int 29 / 30 | board slot / Omron slot | int 28 | gripper OBJ (2 = held) |
 | float 24 / 25 | belt volts / pause before start (s) | int 29 | job of that OBJ |
-| float 27 | tick at which to start following the belt | | |
+| float 27 | tick at which to start following the belt | float 25 | tick when tracking actually starts |
+| | | int 30 / 31 | OBJ just after closing on the belt / job ready to track |
 | int 31 | PC heartbeat, every 0.1 s; quiet for 1 s = the robot stops the belt | | |
 
 Tuning: retune `OFFSET_MM` when the belt speed changes (more negative if the gripper comes
