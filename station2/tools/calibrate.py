@@ -15,10 +15,10 @@ import statistics
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import config                                       # noqa: E402
-from iolink import Edge                             # noqa: E402
-from station2 import FORWARD, STOP, Station2         # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repo root
+from station2 import config                         # noqa: E402
+from station2.iolink import Edge                    # noqa: E402
+from station2.station2 import FORWARD, STOP, Station2   # noqa: E402
 
 FIRST, LAST = "S4", "S2"
 
