@@ -27,6 +27,7 @@ from station2.station2 import Station2, StationError
 ITEMS = 4                 # cylinders in the loop, max 6 (the 2x3 board)
 ROUTE_TO_2 = "Route1"     # MobilePlanner route station1 -> station2
 ROUTE_TO_1 = "Route2"     # station2 -> station1
+START_GOAL = "UR3_1_1"    # the Omron's goal at station1, where every round starts
 TRANSFER_TIMEOUT_S = 30   # wait for belt start or for one cylinder to reach the board
 PLACE_GAP_M = 0.15         # minimum conveyor travel between placements in overlap mode
 CAMERA_ATTEMPTS = 3       # confirm a missing cylinder with fresh images
@@ -181,6 +182,11 @@ def main():
         station.start()
         omron = ARCL(HOST, PORT, PASSWORD)
         omron.status()
+        # ARCL can't say which goal the Omron is at; a goto to where it already stands
+        # answers "Arrived at" at once, otherwise it drives there first
+        print(f"Omron: making sure it is at {START_GOAL}")
+        if not omron.goto(START_GOAL):
+            raise StationError(f"Omron: did not arrive at {START_GOAL}. See the ARCL replies above.")
         n = 0
         while args.rounds is None or n < args.rounds:
             n += 1

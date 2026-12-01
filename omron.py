@@ -88,6 +88,8 @@ class ARCL:
             low = line.lower()
             if low.startswith("arrived at"):
                 return True
+            if low == "interrupted: parking":
+                continue    # goto can interrupt the robot's parking activity
             if "failed" in low or "interrupted" in low or low.startswith("error"):
                 return False
         print(f"Timeout going to {goal}, stopping robot")
