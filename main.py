@@ -24,10 +24,12 @@ from station1.station1 import get_cylinder, pick_object
 from station2.config import TICKS_PER_M
 from station2.station2 import Station2, StationError
 
-ITEMS = 4                 # cylinders in the loop, max 6 (the 2x3 board)
+ITEMS = 4                 # cylinders in the loop, max 4 (the 2x2 boards)
 ROUTE_TO_2 = "Route1"     # MobilePlanner route station1 -> station2
 ROUTE_TO_1 = "Route2"     # station2 -> station1
 START_GOAL = "UR3_1_1"    # the Omron's goal at station1, where every round starts
+START_LOCATION = (7124, -3221, -177)   # x mm, y mm, heading deg there (oneLineStatus after Route2)
+START_TOLERANCE = (80, 5)              # closer than this (mm, deg): already there, no goto
 TRANSFER_TIMEOUT_S = 30   # wait for belt start or for one cylinder to reach the board
 PLACE_GAP_M = 0.15         # minimum conveyor travel between placements in overlap mode
 CAMERA_ATTEMPTS = 3       # confirm a missing cylinder with fresh images
@@ -54,6 +56,24 @@ class Background(threading.Thread):
         if self.error:
             raise self.error
         return self.result
+
+
+def at_start(status):
+    """True if a oneLineStatus line ("... Location: x y heading ...") puts the Omron at
+    START_LOCATION. No line or no location: False, so it drives there."""
+    words = (status or "").split()
+    if "Location:" not in words:
+        return False
+    i = words.index("Location:")
+    try:
+        x, y, th = (float(w) for w in words[i + 1:i + 4])
+    except ValueError:
+        return False
+    x0, y0, th0 = START_LOCATION
+    off_mm = ((x - x0) ** 2 + (y - y0) ** 2) ** 0.5
+    off_deg = abs((th - th0 + 180) % 360 - 180)
+    print(f"Omron: {off_mm:.0f} mm and {off_deg:.0f} deg from {START_GOAL}")
+    return off_mm <= START_TOLERANCE[0] and off_deg <= START_TOLERANCE[1]
 
 
 def wait_for_transfer(filling, confirmations, count):
@@ -181,12 +201,14 @@ def main():
         station = Station2()
         station.start()
         omron = ARCL(HOST, PORT, PASSWORD)
-        omron.status()
-        # ARCL can't say which goal the Omron is at; a goto to where it already stands
-        # answers "Arrived at" at once, otherwise it drives there first
-        print(f"Omron: making sure it is at {START_GOAL}")
-        if not omron.goto(START_GOAL):
-            raise StationError(f"Omron: did not arrive at {START_GOAL}. See the ARCL replies above.")
+        # ARCL can't say which goal the Omron is at, so compare its location. A goto to
+        # where it already stands makes it turn on the spot and stop a bit off.
+        if at_start(omron.status()):
+            print(f"Omron: already at {START_GOAL}")
+        else:
+            print(f"Omron: driving to {START_GOAL}")
+            if not omron.goto(START_GOAL):
+                raise StationError(f"Omron: did not arrive at {START_GOAL}. See the ARCL replies above.")
         n = 0
         while args.rounds is None or n < args.rounds:
             n += 1

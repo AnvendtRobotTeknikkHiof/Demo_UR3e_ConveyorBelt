@@ -31,7 +31,7 @@ PAUSE_LEAD_M = 0.10       # robot busy and the next item this close to its start
 END_M = 1.935             # an item not held gets this far: stop the belt (12 cm past S2)
 
 # Temp board and Omron tray: grids from three taught corners (tools/teach.py)
-BOARD_GRID = (2, 3)       # rows, columns
+BOARD_GRID = (2, 2)       # rows, columns (the same as the Omron tray)
 OMRON_GRID = (2, 2)
 ABOVE_M = 0.10            # approach height above a board slot
 OMRON_ABOVE_M = 0.06      # above an Omron slot: the far corner is out of reach at 0.10

@@ -8,7 +8,7 @@ round in a loop, all run from one PC by `main.py`.
    ┌──────────────── Omron ────────────────┐
    │                                       ▼
 station1 (UR3e#1)                     station2 (UR3e#2)
-PIM60 #1 finds a cylinder             belt -> temp board (2x3)
+PIM60 #1 finds a cylinder             belt -> temp board (2x2)
 on the Omron, puts it on the belt     board -> Omron tray (2x2)
    ▲                                       │
    └──────────────── Omron ────────────────┘
