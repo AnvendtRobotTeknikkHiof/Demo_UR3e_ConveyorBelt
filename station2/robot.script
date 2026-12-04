@@ -72,7 +72,8 @@ def station2():
   def place_at(s, h):
     # h: approach height (the Omron tray's far corner is at the edge of the reach)
     movej(up(s, h), a={joint_a}, v={joint_v})
-    movel(s, a={move_a}, v={move_v})
+    movel(up(s, 0.02), a={move_a}, v={move_v})
+    movel(s, a=0.5, v=0.03)                 # the last 2 cm slowly: set down, don't drop
     report_grip()                           # still held? (it may drop on the way)
     gripper(0)
     movel(up(s, h), a={move_a}, v={move_v})
