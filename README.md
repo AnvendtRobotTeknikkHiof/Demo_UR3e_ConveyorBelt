@@ -85,13 +85,13 @@ python omron.py                          Route1, then Route2
 python omron_route_test.py --status-only check the Omron status and active map routes
 python omron_route_test.py               test Route1 alone and log status every five seconds
 python station1/station1.py              station1 unloads the Omron (max 10)
-python station2/station2.py start        send station2's program, arm above the belt
-python station2/station2.py run 4        4 items: belt -> board, Enter, board -> Omron
-python station2/station2.py stop         station2's program and the belt stop
+python -m station2.station2 start        send station2's program, arm above the belt
+python -m station2.station2 run 4        4 items: belt -> board, Enter, board -> Omron
+python -m station2.station2 stop         station2's program and the belt stop
 python station2/tools/calibrate.py       ticks per metre (pass: 3 runs within 1 %)
 ```
 `main.py` sends station2's program itself. After changing `robot.script`, `config.py` or
-`poses.json`, run `station2.py start` again before `run`.
+`poses.json`, run `python -m station2.station2 start` again before `run`.
 
 ## station2 in detail
 When a cylinder passes sensor S1, the PC notes the encoder tick and tells the robot the

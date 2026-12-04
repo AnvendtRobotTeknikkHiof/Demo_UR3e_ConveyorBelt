@@ -2,11 +2,11 @@
 Station 2: UR3e#2 picks items from the moving belt onto the temp board, and from the
 board onto the Omron.
 
-    python station2/station2.py start      send robot.script (robot in Remote mode)
-    python station2/station2.py run 3      fill the board with 3 items, then (Enter when
+    python -m station2.station2 start      send robot.script (robot in Remote mode)
+    python -m station2.station2 run 3      fill the board with 3 items, then (Enter when
                                           the Omron is there) move them to the Omron
-    python station2/station2.py stop the program and the belt
-    python station2/station2.py show       print the robot program, send nothing
+    python -m station2.station2 stop       stop the program and the belt
+    python -m station2.station2 show       print the robot program, send nothing
 
 main.py uses the same calls: Station2().fill_board(x), then board_to_omron(x).
 """
@@ -449,6 +449,7 @@ def build_program(poses=None):
             board_origin=p("board_origin"), board_row_end=p("board_row_end"),
             board_col_end=p("board_col_end"), board_rows=config.BOARD_GRID[0],
             board_cols=config.BOARD_GRID[1], omron_origin=p("omron_origin"),
+            board_origin_q=q("board_origin"), omron_origin_q=q("omron_origin"),
             omron_row_end=p("omron_row_end"), omron_col_end=p("omron_col_end"),
             omron_rows=config.OMRON_GRID[0], omron_cols=config.OMRON_GRID[1],
             above=config.ABOVE_M, omron_above=config.OMRON_ABOVE_M, belt_direction=config.BELT_DIRECTION,

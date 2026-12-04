@@ -69,9 +69,15 @@ def station2():
     write_output_integer_register(29, read_input_integer_register(27))
     return obj == 2
   end
-  def place_at(s, h):
+  def above_slot(s, h, qnear):
+    # joints h above slot s, in the arm configuration taught at that grid's origin (qnear).
+    # Left to itself, movej picks the solution nearest the current joints, and near the
+    # base that one can have the wrist turned round (it spun and protective-stopped)
+    return get_inverse_kin(up(s, h), qnear=qnear)
+  end
+  def place_at(s, h, qnear):
     # h: approach height (the Omron tray's far corner is at the edge of the reach)
-    movej(up(s, h), a={joint_a}, v={joint_v})
+    movej(above_slot(s, h, qnear), a={joint_a}, v={joint_v})
     movel(up(s, 0.02), a={move_a}, v={move_v})
     movel(s, a=0.5, v=0.03)                 # the last 2 cm slowly: set down, don't drop
     report_grip()                           # still held? (it may drop on the way)
@@ -97,19 +103,19 @@ def station2():
     movel({pick_above}, a={pick_a}, v={pick_v})
     stop_conveyor_tracking()
     if report_grip():
-      place_at(board(n), {above})
+      place_at(board(n), {above}, {board_origin_q})
     end
     movej({pick_above}, a={joint_a}, v={joint_v})
   end
   def board_to_omron(n, m):
     gripper(0)
     s = board(n)
-    movej(up(s, {above}), a={joint_a}, v={joint_v})
+    movej(above_slot(s, {above}, {board_origin_q}), a={joint_a}, v={joint_v})
     movel(s, a={move_a}, v={move_v})
     gripper(255)
     movel(up(s, {above}), a={move_a}, v={move_v})
     if report_grip():
-      place_at(omron(m), {omron_above})
+      place_at(omron(m), {omron_above}, {omron_origin_q})
     end
     # stays here: the next board slot is close; job 3 (home) goes back above the belt
   end
