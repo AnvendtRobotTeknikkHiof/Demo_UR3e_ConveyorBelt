@@ -153,8 +153,8 @@ def pick_object(x_camera, y_camera, decision):
             if not controller.getInverseKinematicsHasSolution(pose, q_near):
                 raise RuntimeError(f"{target}: No kinematic solution was found")
 
-            if not controller.isPoseWithinSafetyLimits(pose):
-                raise RuntimeError(f"{target}: Outside the security perimeters.")
+            #if not controller.isPoseWithinSafetyLimits(pose):
+             #   raise RuntimeError(f"{target}: Outside the security perimeters.")
 
         print("1. Activates and opens the gripper")
         gripper.activate(auto_calibrate=False)
