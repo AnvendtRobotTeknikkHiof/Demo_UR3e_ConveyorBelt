@@ -417,10 +417,12 @@ class Station2:
                 time.sleep(0.2)
 
     def board_to_omron(self, n):
-        """Move board slots 0..n-1 to the Omron, then go back above the belt. Returns how
-        many were moved (the grip is checked again at each Omron slot)."""
+        """Move board slots n-1..0 to the Omron, then go back above the belt. Returns how
+        many were moved (the grip is checked again at each Omron slot).
+        Last filled, first out: slot 0 is the far corner and the later slots stand
+        between it and the robot, so the arm would reach over them to get slot 0 first."""
         moved = 0
-        for i in range(n):
+        for i in reversed(range(n)):
             s = self.wait_job(self.send_job(BOARD_TO_OMRON, board=i, omron=moved))
             if s.output_int_register_28 == 2:
                 moved += 1
