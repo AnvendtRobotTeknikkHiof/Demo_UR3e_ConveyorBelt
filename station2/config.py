@@ -35,6 +35,7 @@ BOARD_GRID = (2, 2)       # rows, columns (the same as the Omron tray)
 OMRON_GRID = (2, 2)
 ABOVE_M = 0.10            # approach height above a board slot
 OMRON_ABOVE_M = 0.06      # above an Omron slot: the far corner is out of reach at 0.10
+BOARD_GRIP_DZ_M = 0    # pick-up from the board this much higher (+) or lower (-) than the place height
 
 # Robot moves
 PICK_V, PICK_A = 0.4, 1.5     # down to the belt and up again, m/s, m/s2

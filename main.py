@@ -157,6 +157,15 @@ def run_omron_route(omron, route, destination):
     if not completed:
         raise StationError(f"Omron: completion of {route} was not confirmed. See the ARCL replies above.")
     print(f"Omron: {route} completed")
+    try:
+        final = omron.status()       # where it stopped: compare arrivals at the same station
+    except OSError:
+        final = None
+    words = (final or "").split()
+    if "Location:" in words:
+        i = words.index("Location:")
+        print(f"Omron: stopped at {destination}: x {words[i + 1]} y {words[i + 2]} mm,"
+              f" heading {words[i + 3]} deg")
 
 
 def run_round(n, station, omron, *, wait_for_pick=False):

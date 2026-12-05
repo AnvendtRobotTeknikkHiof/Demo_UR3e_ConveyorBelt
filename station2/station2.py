@@ -256,7 +256,8 @@ class Station2:
 
     def fill_board(self, x, *, confirmations=None):
         """Fill x board slots. With a confirmation queue, report 0 once the belt moves,
-        then each completed placement, and raise on any missed transfer."""
+        then each completed placement. Every pick counts: the gripper's object detection
+        is unreliable with these cylinders, so a miss is found later, by station1's camera."""
         self.prepare_board()
         s1_m = config.SENSORS[config.TRIGGER][1]
         edge = Edge(self.empty[config.TRIGGER])
@@ -290,34 +291,24 @@ class Station2:
                         print(f"Item seen by {config.TRIGGER} ({readings} sensor samples,"
                               f" {len(on_belt)} on the belt)")
 
-                if active and s.output_int_register_29 == active["job"] and "held" not in active:
-                    active["held"] = s.output_int_register_28 == 2
+                if active and s.output_int_register_29 == active["job"] and "lifted" not in active:
+                    active["lifted"] = True             # off the belt (assumed held)
+                    if active in on_belt:
+                        on_belt.remove(active)
                     start_error_mm = (s.output_double_register_25 - active["start"]) * 1000 / config.TICKS_PER_M
                     print(f"  pick {active['job']}: tracking started {start_error_mm:+.1f} mm from"
                           f" planned tick; gripper OBJ at close={s.output_int_register_30},"
-                          f" after lift={s.output_int_register_28}")
-                    if active["held"]:
-                        if active in on_belt:
-                            on_belt.remove(active)
-                    else:
-                        failure = ("lost grip during the lift" if s.output_int_register_30 == 2
-                                   else "missed: no grip confirmed when the fingers closed")
-                        if confirmations is not None:
-                            raise StationError(f"station2: cylinder {placed + 1} {failure}.")
-                        print(f"  {failure}")
+                          f" after lift={s.output_int_register_28} (log only)")
                 if active and s.output_int_register_27 == active["job"]:
-                    if s.output_int_register_29 == active["job"] and s.output_int_register_28 == 2:
-                        placed += 1
-                        print(f"  on the board: {placed} of {x}")
-                        if placed == x:
-                            break
-                        if confirmations is not None:
-                            confirmations.put(placed)
-                    elif confirmations is not None:
-                        raise StationError(f"station2: cylinder {placed + 1} was not confirmed at the board slot.")
-                    elif active.get("held"):
-                        print("  dropped on the way to the board: take it away")
+                    if active in on_belt:
+                        on_belt.remove(active)
+                    placed += 1
+                    print(f"  on the board: {placed} of {x}")
                     active = None
+                    if placed == x:
+                        break
+                    if confirmations is not None:
+                        confirmations.put(placed)
                 if active is None and queue:
                     active = queue.popleft()
                     active["job"] = self.send_job(BELT_TO_BOARD, active["start"], board=placed)
@@ -361,8 +352,8 @@ class Station2:
                             raise StationError("Encoder did not confirm forward belt movement after start."
                                                f" DO7 is inactive. Rate: {tick_rate:.1f} ticks/s.")
                 for item in on_belt:
-                    if item is active and "held" not in active:
-                        continue          # the robot follows it down the belt; its grip check decides
+                    if item is active and "lifted" not in active:
+                        continue          # the robot follows it down the belt
                     if s1_m + (tick - item["s1"]) / config.TICKS_PER_M >= config.END_M:
                         if confirmations is not None:
                             raise StationError("station2: a cylinder reached the belt end without being picked.")
@@ -418,16 +409,13 @@ class Station2:
 
     def board_to_omron(self, n):
         """Move board slots n-1..0 to the Omron, then go back above the belt. Returns how
-        many were moved (the grip is checked again at each Omron slot).
+        many were moved (every slot counts: no grip check).
         Last filled, first out: slot 0 is the far corner and the later slots stand
         between it and the robot, so the arm would reach over them to get slot 0 first."""
         moved = 0
         for i in reversed(range(n)):
-            s = self.wait_job(self.send_job(BOARD_TO_OMRON, board=i, omron=moved))
-            if s.output_int_register_28 == 2:
-                moved += 1
-            else:
-                print(f"  board slot {i}: nothing gripped")
+            self.wait_job(self.send_job(BOARD_TO_OMRON, board=i, omron=moved))
+            moved += 1
         self.wait_job(self.send_job(HOME))
         return moved
 
@@ -452,7 +440,7 @@ def build_program(poses=None):
             board_origin_q=q("board_origin"), omron_origin_q=q("omron_origin"),
             omron_row_end=p("omron_row_end"), omron_col_end=p("omron_col_end"),
             omron_rows=config.OMRON_GRID[0], omron_cols=config.OMRON_GRID[1],
-            above=config.ABOVE_M, omron_above=config.OMRON_ABOVE_M, belt_direction=config.BELT_DIRECTION,
+            above=config.ABOVE_M, omron_above=config.OMRON_ABOVE_M, board_grip_dz=config.BOARD_GRIP_DZ_M, belt_direction=config.BELT_DIRECTION,
             ticks_per_m=config.TICKS_PER_M, encoder_type=config.ENCODER_TYPE,
             encoder_a=config.ENCODER_A, encoder_b=config.ENCODER_B,
             pick_v=config.PICK_V, pick_a=config.PICK_A,

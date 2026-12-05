@@ -98,8 +98,10 @@ When a cylinder passes sensor S1, the PC notes the encoder tick and tells the ro
 tick at which it reaches the pick spot (178 cm). The robot follows the belt (conveyor
 tracking), grips, and places it in the next board slot. Several cylinders may be on the
 belt at once; when the robot is busy and the next one gets close, the belt pauses (the
-encoder stops too, so every position stays right). The gripper is checked after the lift
-and again at each slot, so the counts are the robot's own; station2 has no camera.
+encoder stops too, so every position stays right). There is no grip check: with these
+cylinders the gripper's object detection (OBJ) said 2 or 3 at random while holding one
+firmly, so every pick counts. A missed or dropped cylinder shows up at station1, whose
+camera then finds fewer than `ITEMS` on the Omron and stops the loop.
 
 ```
 PC                                         UR3e#2 (robot.script, sent on port 30002)
@@ -115,7 +117,7 @@ Registers (24-47; 0-23 belong to fieldbus/PLC):
 | int 26 | belt command sequence number | int 24 | heartbeat |
 | int 27 | job number (new job when it changes) | int 26 | last belt command done |
 | int 28 | job type: 1 belt→board, 2 board→Omron, 3 home | int 27 | last job done |
-| int 29 / 30 | board slot / Omron slot | int 28 | gripper OBJ (2 = held) |
+| int 29 / 30 | board slot / Omron slot | int 28 | gripper OBJ after the lift (log only) |
 | float 24 / 25 | belt volts / pause before start (s) | int 29 | job of that OBJ |
 | float 27 | tick at which to start following the belt | float 25 | tick when tracking actually starts |
 | | | int 30 / 31 | OBJ just after closing on the belt / job ready to track |

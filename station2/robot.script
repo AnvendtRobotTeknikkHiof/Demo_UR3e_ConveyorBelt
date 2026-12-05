@@ -8,8 +8,8 @@ def station2():
   #   pause; in int 27 job number, int 28 job type (1 belt->board, 2 board->Omron,
   #   3 home above the belt), int 29 board slot, int 30 Omron slot, float 27 start tick.
   # Robot -> laptop: out float 24 tick, int 24 heartbeat, int 26 belt sequence done,
-  #   int 27 job done, int 28 gripper OBJ (2 = held), int 29 job of that OBJ,
-  #   int 30 OBJ just after closing on the belt, int 31 job ready to track,
+  #   int 27 job done, int 28 gripper OBJ after the lift, int 29 job of that OBJ,
+  #   int 30 OBJ just after closing on the belt (OBJ: log only), int 31 job ready to track,
   #   float 25 actual tracking start tick.
   {payload}
   {tcp}
@@ -63,11 +63,11 @@ def station2():
   def up(x, h):
     return p[x[0], x[1], x[2] + h, x[3], x[4], x[5]]
   end
-  def report_grip():
-    obj = grip_get("OBJ")
-    write_output_integer_register(28, obj)
+  def report_lift():
+    # tells the laptop the item is off the belt. OBJ goes along for the log only: with
+    # these cylinders the gripper says 2 or 3 at random while it holds one firmly
+    write_output_integer_register(28, grip_get("OBJ"))
     write_output_integer_register(29, read_input_integer_register(27))
-    return obj == 2
   end
   def above_slot(s, h, qnear):
     # joints h above slot s, in the arm configuration taught at that grid's origin (qnear).
@@ -80,15 +80,14 @@ def station2():
     movej(above_slot(s, h, qnear), a={joint_a}, v={joint_v})
     movel(up(s, 0.02), a={move_a}, v={move_v})
     movel(s, a=0.5, v=0.03)                 # the last 2 cm slowly: set down, don't drop
-    report_grip()                           # still held? (it may drop on the way)
     gripper(0)
     movel(up(s, h), a={move_a}, v={move_v})
   end
 
   # ---- jobs ----
   def belt_to_board(n):
-    # open (a miss leaves it closed), wait above the belt for the start tick,
-    # follow the belt, grip, lift
+    # open, wait above the belt for the start tick, follow the belt, grip, lift, place.
+    # No grip check: a miss shows up as one cylinder short at station1's camera
     movej({pick_above}, a={joint_a}, v={joint_v})   # normally there already
     gripper(0)
     write_output_integer_register(31, read_input_integer_register(27))
@@ -102,21 +101,18 @@ def station2():
     write_output_integer_register(30, closed_obj)
     movel({pick_above}, a={pick_a}, v={pick_v})
     stop_conveyor_tracking()
-    if report_grip():
-      place_at(board(n), {above}, {board_origin_q})
-    end
+    report_lift()
+    place_at(board(n), {above}, {board_origin_q})
     movej({pick_above}, a={joint_a}, v={joint_v})
   end
   def board_to_omron(n, m):
     gripper(0)
     s = board(n)
     movej(above_slot(s, {above}, {board_origin_q}), a={joint_a}, v={joint_v})
-    movel(s, a={move_a}, v={move_v})
+    movel(up(s, {board_grip_dz}), a={move_a}, v={move_v})   # BOARD_GRIP_DZ_M: grip higher/lower
     gripper(255)
     movel(up(s, {above}), a={move_a}, v={move_v})
-    if report_grip():
-      place_at(omron(m), {omron_above}, {omron_origin_q})
-    end
+    place_at(omron(m), {omron_above}, {omron_origin_q})
     # stays here: the next board slot is close; job 3 (home) goes back above the belt
   end
 
