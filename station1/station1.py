@@ -102,6 +102,10 @@ PLACE_BELT_POSE = [
 # Den minste vinkelen som virker blir brukt. Alle andre plukk går rett ned som før.
 TILT_DEGREES = [5, 10, 15]
 
+# Armen skal aldri strekkes helt ut. Nær helt strak arm må leddene snurre fort, og da
+# stopper roboten. 1 cm margin gir albuen ca. 22 grader bøy.
+REACH_MARGIN_M = 0.01
+
 
 def tilt(controller, pose, degrees):
     """Vipp griperen rundt fingrene (TCP) om verktøyets x-akse. Fingrene kommer
@@ -162,8 +166,9 @@ def pick_object(x_camera, y_camera, decision):
             raise RuntimeError("The RTDE control script is not running.")
 
         # Behold mest mulig klaring ved innkjøring, med løftehøyden som nedre grense.
+        # Punktet må nås med margin, så armen ikke strekkes helt ut.
         while above[2] > lift[2] and not controller.getInverseKinematicsHasSolution(
-            above, OVER_OMRON_Q
+            further_out(above, REACH_MARGIN_M), OVER_OMRON_Q
         ):
             above[2] = max(above[2] - 0.010, lift[2])
 
@@ -174,12 +179,14 @@ def pick_object(x_camera, y_camera, decision):
         # Når roboten ikke kommer rett ned over sylinderen, står den for langt unna.
         # Da vipper vi griperen litt utover, og like mye ved båndet, så sylinderen
         # står rett hele veien. Inn og opp går på full høyde over de andre sylindrene.
-        if not controller.getInverseKinematicsHasSolution(above, OVER_OMRON_Q):
+        straight = further_out(above, REACH_MARGIN_M)
+        if not controller.getInverseKinematicsHasSolution(straight, OVER_OMRON_Q):
+            found = False
             for degrees in TILT_DEGREES:
                 high = above.copy()
                 high[2] = OVER_OMRON_POSE[2]
                 tilted_above = tilt(controller, high, degrees)
-                margin = further_out(tilted_above, 0.01)  # 1 cm margin
+                margin = further_out(tilted_above, REACH_MARGIN_M)
                 if not controller.getInverseKinematicsHasSolution(margin, OVER_OMRON_Q):
                     continue
                 tilted_belt = tilt(controller, ABOVE_BELT_POSE, degrees)
@@ -199,7 +206,14 @@ def pick_object(x_camera, y_camera, decision):
                 belt_q = q
                 belt_above = tilted_belt
                 belt_place = tilt(controller, PLACE_BELT_POSE, degrees)
+                found = True
                 break
+
+            # Ingen vinkel virket: ikke prøv med helt strak arm, stopp heller her
+            if not found:
+                distance_mm = math.hypot(x_robot, y_robot) * 1000
+                raise RuntimeError(f"The cylinder is {distance_mm:.0f} mm from the robot: "
+                                   "too far to reach without stretching the arm fully")
 
         targets = [
             ("Above the cylinder", above, OVER_OMRON_Q),
