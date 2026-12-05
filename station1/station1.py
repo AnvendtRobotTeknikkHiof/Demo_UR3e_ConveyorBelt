@@ -98,6 +98,34 @@ PLACE_BELT_POSE = [
     -0.0021735930346070743
 ]
 
+# Står sylinderen for langt unna til å ta rett ned, vipper vi griperen litt utover.
+# Den minste vinkelen som virker blir brukt. Alle andre plukk går rett ned som før.
+TILT_DEGREES = [5, 10, 15]
+
+
+def tilt(controller, pose, degrees):
+    """Vipp griperen rundt fingrene (TCP) om verktøyets x-akse. Fingrene kommer
+    lenger ut fra roboten, mens håndleddet blir nærmere basen."""
+    return list(controller.poseTrans(pose, [0, 0, 0, math.radians(degrees), 0, 0]))
+
+
+def further_out(pose, meters):
+    """Samme punkt, bare litt lenger ut fra roboten. Gir margin, så armen ikke
+    må strekkes helt ut."""
+    distance = math.hypot(pose[0], pose[1])
+    scale = (distance + meters) / distance
+    return [pose[0] * scale, pose[1] * scale] + list(pose[2:])
+
+
+def close_to(q, q_near, degrees):
+    """Sjekk at ingen ledd vrir seg mer enn degrees grader. Ellers har IK funnet
+    en annen armstilling, og dit kjører vi ikke."""
+    for i in range(6):
+        if abs(q[i] - q_near[i]) > math.radians(degrees):
+            return False
+    return True
+
+
 def pick_object(x_camera, y_camera, decision):
     if decision != 1:
         raise ValueError("Camera didn't find a cylinder")
@@ -139,12 +167,46 @@ def pick_object(x_camera, y_camera, decision):
         ):
             above[2] = max(above[2] - 0.010, lift[2])
 
+        belt_q = ABOVE_BELT_Q
+        belt_above = ABOVE_BELT_POSE
+        belt_place = PLACE_BELT_POSE
+
+        # Når roboten ikke kommer rett ned over sylinderen, står den for langt unna.
+        # Da vipper vi griperen litt utover, og like mye ved båndet, så sylinderen
+        # står rett hele veien. Inn og opp går på full høyde over de andre sylindrene.
+        if not controller.getInverseKinematicsHasSolution(above, OVER_OMRON_Q):
+            for degrees in TILT_DEGREES:
+                high = above.copy()
+                high[2] = OVER_OMRON_POSE[2]
+                tilted_above = tilt(controller, high, degrees)
+                margin = further_out(tilted_above, 0.01)  # 1 cm margin
+                if not controller.getInverseKinematicsHasSolution(margin, OVER_OMRON_Q):
+                    continue
+                tilted_belt = tilt(controller, ABOVE_BELT_POSE, degrees)
+                if not controller.getInverseKinematicsHasSolution(tilted_belt, ABOVE_BELT_Q):
+                    continue
+                q = controller.getInverseKinematics(tilted_belt, ABOVE_BELT_Q)
+                if not close_to(q, ABOVE_BELT_Q, 45):
+                    continue
+
+                distance_mm = math.hypot(x_robot, y_robot) * 1000
+                print(f"The cylinder is {distance_mm:.0f} mm from the robot: "
+                      f"tilting the gripper {degrees} degrees outward")
+                above = tilted_above
+                pick = tilt(controller, pick, degrees)
+                pick[2] = pick[2] + 0.005  # 5 mm opp: en fingerkant kommer litt lavere
+                lift = tilted_above.copy()  # rett opp igjen til der den kom inn
+                belt_q = q
+                belt_above = tilted_belt
+                belt_place = tilt(controller, PLACE_BELT_POSE, degrees)
+                break
+
         targets = [
             ("Above the cylinder", above, OVER_OMRON_Q),
             ("Pick", pick, OVER_OMRON_Q),
             ("Picking up straight from the pick up location", lift, OVER_OMRON_Q),
-            ("Above the conveyor belt", ABOVE_BELT_POSE, ABOVE_BELT_Q),
-            ("Placing the cylinder on the belt", PLACE_BELT_POSE, ABOVE_BELT_Q),
+            ("Above the conveyor belt", belt_above, ABOVE_BELT_Q),
+            ("Placing the cylinder on the belt", belt_place, ABOVE_BELT_Q),
         ]
 
         for name, pose, q_near in targets:
@@ -191,11 +253,11 @@ def pick_object(x_camera, y_camera, decision):
             raise RuntimeError("The vertical lift from the picking location failed.")
 
         print("7. Moves from the waypoint above the Omron to a position above the conveyor belt")
-        if not controller.moveJ(ABOVE_BELT_Q, 1.5, 0.20):
+        if not controller.moveJ(belt_q, 1.5, 0.20):
             raise RuntimeError("The movement across the conveyor belt failed.")
 
         print("8. Lowers the cylinder onto the belt")
-        if not controller.moveL(PLACE_BELT_POSE, 0.10, 0.03):
+        if not controller.moveL(belt_place, 0.10, 0.03):
             raise RuntimeError("The lowering on the belt failed.")
 
         print("9. Opening the gripper")
@@ -205,7 +267,7 @@ def pick_object(x_camera, y_camera, decision):
             raise RuntimeError("Gripper couldn't open as expected")
 
         print("10. Lifting the gripper from the belt")
-        if not controller.moveL(ABOVE_BELT_POSE, 0.10, 0.03):
+        if not controller.moveL(belt_above, 0.10, 0.03):
             raise RuntimeError("Tilbaketrekkingen fra båndet mislyktes.")
 
         print("Plukk og plassering fullført.")
