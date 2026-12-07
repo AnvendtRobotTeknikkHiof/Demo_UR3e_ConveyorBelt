@@ -106,6 +106,10 @@ TILT_DEGREES = [5, 10, 15]
 # stopper roboten. 1 cm margin gir albuen ca. 22 grader bøy.
 REACH_MARGIN_M = 0.01
 
+# Med vippet griper havner sylinderen nærmere veggen på båndet. Da setter vi den så
+# mye nærmere midten (mindre x). S1 på stasjon 2 målte 27 cm, og den godtar maks 25 cm.
+TILT_BELT_SHIFT_M = 0.04
+
 
 def tilt(controller, pose, degrees):
     """Vipp griperen rundt fingrene (TCP) om verktøyets x-akse. Fingrene kommer
@@ -190,6 +194,7 @@ def pick_object(x_camera, y_camera, decision):
                 if not controller.getInverseKinematicsHasSolution(margin, OVER_OMRON_Q):
                     continue
                 tilted_belt = tilt(controller, ABOVE_BELT_POSE, degrees)
+                tilted_belt[0] = tilted_belt[0] - TILT_BELT_SHIFT_M
                 if not controller.getInverseKinematicsHasSolution(tilted_belt, ABOVE_BELT_Q):
                     continue
                 q = controller.getInverseKinematics(tilted_belt, ABOVE_BELT_Q)
@@ -206,6 +211,7 @@ def pick_object(x_camera, y_camera, decision):
                 belt_q = q
                 belt_above = tilted_belt
                 belt_place = tilt(controller, PLACE_BELT_POSE, degrees)
+                belt_place[0] = belt_place[0] - TILT_BELT_SHIFT_M
                 found = True
                 break
 
