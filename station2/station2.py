@@ -412,9 +412,12 @@ class Station2:
         many were moved (every slot counts: no grip check).
         Last filled, first out: slot 0 is the far corner and the later slots stand
         between it and the robot, so the arm would reach over them to get slot 0 first."""
+        order = config.OMRON_ORDER
+        if sorted(order) != list(range(config.OMRON_GRID[0] * config.OMRON_GRID[1])):
+            raise StationError(f"OMRON_ORDER {order} must list every Omron slot once")
         moved = 0
         for i in reversed(range(n)):
-            self.wait_job(self.send_job(BOARD_TO_OMRON, board=i, omron=moved))
+            self.wait_job(self.send_job(BOARD_TO_OMRON, board=i, omron=order[moved]))
             moved += 1
         self.wait_job(self.send_job(HOME))
         return moved
