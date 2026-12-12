@@ -7,7 +7,7 @@ import time
 
 HOST = "158.39.162.122"   # <-- the robot's IP (same as in PuTTY)
 PORT = 7171              # <-- ARCL port (same as in PuTTY)
-PASSWORD = "12345"       # <-- the ARCL password configured in MobilePlanner
+PASSWORD = "xx"       # <-- the ARCL password configured in MobilePlanner
 
 
 class ARCL:
