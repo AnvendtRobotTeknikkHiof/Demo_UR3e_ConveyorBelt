@@ -26,13 +26,14 @@ ENCODER_GRACE_S = 1.5     # the belt needs up to ~0.9 s to reach full speed
 
 # Pick from the belt
 PICK_M = 1.78             # item centre at the taught 'pick' pose, from belt start
-OFFSET_MM = -45          # + = start following later. Tune at the belt speed in use
+OFFSET_MM = -50          # + = start following later. Tune at the belt speed in use
 PAUSE_LEAD_M = 0.10       # robot busy and the next item this close to its start: pause the belt
 END_M = 1.935             # an item not held gets this far: stop the belt (12 cm past S2)
 
 # Temp board and Omron tray: grids from three taught corners (tools/teach.py)
 BOARD_GRID = (2, 2)       # rows, columns (the same as the Omron tray)
 OMRON_GRID = (2, 2)
+OMRON_ORDER = (1, 0, 3, 2)  # Omron slots in placing order: col_end, origin, slot 3, row_end
 ABOVE_M = 0.10            # approach height above a board slot
 OMRON_ABOVE_M = 0.06      # above an Omron slot: the far corner is out of reach at 0.10
 BOARD_GRIP_DZ_M = 0    # pick-up from the board this much higher (+) or lower (-) than the place height
