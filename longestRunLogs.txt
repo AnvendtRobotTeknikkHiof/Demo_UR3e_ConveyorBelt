@@ -1,0 +1,2631 @@
+python main.py 
+station1 feed mode: parallel feeding (min. 15 cm of belt travel)
+Robot program runs.
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 81.3 Location: 7296 -1713 89 Temperature: 41
+Omron: 1518 mm and 94 deg from UR3_1_1
+Omron: driving to UR3_1_1
+>> goto UR3_1_1
+<< Interrupted: Parking
+<< Going to UR3_1_1
+<< Arrived at UR3_1_1
+
+===== round 1 =====
+  belt start requested (command 44)
+  belt movement confirmed by the encoder
+Response from camera (168.51, -123.42, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (167.80, -44.08, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+The cylinder is 548 mm from the robot: tilting the gripper 10 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 66: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (259.97, -38.13, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+Item seen by S1 (4 sensor samples, 1 on the belt)
+The cylinder is 560 mm from the robot: tilting the gripper 15 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 67: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (260.41, -129.06, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+Item seen by S1 (4 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 68: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+  on the board: 3 of 4
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 69: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 81.2 Location: 7030 -3230 -177 Temperature: 41
+>> patrolOnce Route1
+<< Parking
+<< Parking
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 81.2 Location: 7038 -3181 -177 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 81.2 Location: 7038 -3189 156 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 81.2 Location: 7259 -1476 117 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 81.2 Location: 7304 -1464 179 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 81.2 Location: 4784 -1522 178 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 81.1 Location: 4268 -1504 -91 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 81.1 Location: 4325 -2644 -89 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 81.1 Location: 4329 -2736 -88 Temperature: 41
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 81.1 Location: 4331 -2805 -89 Temperature: 41
+Omron: stopped at station2: x 4331 y -2805 mm, heading -89 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 81.1 Location: 4332 -2805 -89 Temperature: 41
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 81.1 Location: 4307 -2664 100 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 81.1 Location: 4277 -1574 81 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 81.1 Location: 4266 -1431 -85 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 81.1 Location: 5091 -1579 -4 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 81.1 Location: 7258 -1486 11 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 81.1 Location: 7245 -1494 179 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 81.1 Location: 7064 -2664 -89 Temperature: 41
+>> oneLineStatus
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 81.1 Location: 6999 -3226 -177 Temperature: 41
+Omron: stopped at station1: x 6999 y -3226 mm, heading -177 deg
+
+===== round 2 =====
+  belt start requested (command 46)
+  belt movement confirmed by the encoder
+Response from camera (175.11, -88.02, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 121.000 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (264.95, -91.04, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+Item seen by S1 (5 sensor samples, 1 on the belt)
+The cylinder is 504 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 75: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+  on the board: 1 of 4
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (267.23, -167.23, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 76: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (168.92, -162.15, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 77: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 78: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Parking
+<< Parking
+<< Status: Parking StateOfCharge: 80.9 Location: 6999 -3226 -177 Temperature: 41
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.9 Location: 7100 -3177 -79 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.9 Location: 7038 -3198 164 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.9 Location: 7324 -1955 92 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.9 Location: 7277 -1482 179 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.9 Location: 5100 -1534 180 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.9 Location: 4251 -1487 -98 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.9 Location: 4334 -2619 -90 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.9 Location: 4331 -2654 -90 Temperature: 41
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.9 Location: 4332 -2804 -90 Temperature: 41
+Omron: stopped at station2: x 4332 y -2804 mm, heading -90 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.9 Location: 4332 -2804 -90 Temperature: 41
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.9 Location: 4264 -2003 88 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.8 Location: 4288 -1489 69 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.8 Location: 4265 -1436 -76 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.8 Location: 5733 -1591 0 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.8 Location: 7291 -1498 68 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.8 Location: 7260 -1510 -140 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.8 Location: 7067 -2433 -93 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.8 Location: 7082 -2710 -85 Temperature: 41
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 80.8 Location: 7014 -3217 -177 Temperature: 41
+Omron: stopped at station1: x 7014 y -3217 mm, heading -177 deg
+
+===== round 3 =====
+  belt start requested (command 48)
+  belt movement confirmed by the encoder
+Response from camera (254.16, -195.29, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 206 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (156.78, -118.51, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 84: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (256.77, -118.37, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 85: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=3 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+  on the board: 2 of 4
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (159.93, -191.07, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 86: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 87: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 80.7 Location: 7014 -3217 -177 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.7 Location: 7093 -3197 -103 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.7 Location: 7021 -3220 165 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.7 Location: 7287 -1835 91 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.7 Location: 7298 -1475 178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.7 Location: 4982 -1532 179 Temperature: 41
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.7 Location: 4305 -1486 -89 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.7 Location: 4329 -2658 -90 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.7 Location: 4329 -2658 -90 Temperature: 41
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.7 Location: 4333 -2805 -90 Temperature: 42
+Omron: stopped at station2: x 4333 y -2805 mm, heading -90 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.6 Location: 4333 -2805 -90 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 4347 -2818 68 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 4290 -1490 82 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 4259 -1451 -86 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 5561 -1588 0 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 7262 -1488 33 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 7254 -1486 -177 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 7055 -2097 -99 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 7055 -2097 -99 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.6 Location: 7127 -2488 -79 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 80.6 Location: 7042 -3217 -178 Temperature: 42
+Omron: stopped at station1: x 7042 y -3217 mm, heading -178 deg
+
+===== round 4 =====
+  belt start requested (command 50)
+  belt movement confirmed by the encoder
+Response from camera (167.60, -74.54, 1)
+The cylinder is 516 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (165.62, -151.53, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 93: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (254.92, -74.90, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+The cylinder is 520 mm from the robot: tilting the gripper 10 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 94: tracking started +0.4 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (264.18, -151.45, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 95: tracking started +0.4 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+  on the board: 3 of 4
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 96: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Status: Parking StateOfCharge: 80.5 Location: 7042 -3217 -178 Temperature: 42
+>> patrolOnce Route1
+<< Parking
+<< Parking
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.5 Location: 7090 -3189 -117 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.5 Location: 7131 -2990 78 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.5 Location: 7283 -1758 93 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.4 Location: 7317 -1469 178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.4 Location: 5856 -1514 -177 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.4 Location: 4274 -1499 -145 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.4 Location: 4304 -2258 -86 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.4 Location: 4329 -2650 -89 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.4 Location: 4323 -2807 -89 Temperature: 42
+Omron: stopped at station2: x 4323 y -2807 mm, heading -89 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.4 Location: 4323 -2807 -89 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.4 Location: 4330 -2836 4 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.4 Location: 4290 -2147 91 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.4 Location: 4250 -1440 -31 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.4 Location: 4338 -1489 -17 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.4 Location: 7064 -1514 7 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.4 Location: 7306 -1493 127 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.4 Location: 7178 -1628 -119 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.4 Location: 7034 -2042 -100 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.3 Location: 7189 -2726 -80 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 80.3 Location: 7033 -3236 -177 Temperature: 42
+Omron: stopped at station1: x 7033 y -3236 mm, heading -177 deg
+
+===== round 5 =====
+  belt start requested (command 52)
+  belt movement confirmed by the encoder
+Response from camera (174.07, -77.37, 1)
+The cylinder is 512 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (266.21, -79.62, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+The cylinder is 517 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 102: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+  on the board: 1 of 4
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (175.72, -154.26, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 103: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (265.04, -154.74, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 104: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+  on the board: 3 of 4
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 105: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 80.2 Location: 7033 -3236 -177 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.2 Location: 7089 -3183 -65 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.2 Location: 7012 -3199 172 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.2 Location: 7323 -2043 91 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.2 Location: 7318 -1472 179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.2 Location: 5253 -1542 -179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.2 Location: 4267 -1572 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.2 Location: 4329 -2633 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.2 Location: 4326 -2651 -88 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.2 Location: 4332 -2804 -90 Temperature: 42
+Omron: stopped at station2: x 4332 y -2804 mm, heading -90 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.2 Location: 4332 -2804 -90 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.2 Location: 4347 -2837 73 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.2 Location: 4292 -1492 81 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.2 Location: 4337 -1494 -17 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.2 Location: 5606 -1590 0 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.2 Location: 7305 -1502 31 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.2 Location: 7267 -1497 180 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.1 Location: 7054 -2079 -100 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.1 Location: 7048 -2108 -80 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.1 Location: 7060 -3217 -140 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 80.1 Location: 7024 -3215 -177 Temperature: 42
+Omron: stopped at station1: x 7024 y -3215 mm, heading -177 deg
+
+===== round 6 =====
+  belt start requested (command 54)
+  belt movement confirmed by the encoder
+Response from camera (158.07, -86.89, 1)
+The cylinder is 503 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (251.73, -162.87, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+1. Activates and opens the gripper
+Item seen by S1 (4 sensor samples, 1 on the belt)
+2. Going to OVER-OMRON
+  pick 111: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 206 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (251.78, -87.35, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+The cylinder is 506 mm from the robot: tilting the gripper 5 degrees outward
+Item seen by S1 (5 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 112: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+  on the board: 2 of 4
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (157.81, -161.17, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 113: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 114: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 80.0 Location: 7024 -3215 -177 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.0 Location: 7041 -3197 -167 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.0 Location: 7038 -3204 160 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.0 Location: 7316 -1955 91 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.0 Location: 6948 -1498 -178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.0 Location: 5250 -1555 -179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.0 Location: 4272 -1494 -101 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.0 Location: 4328 -2566 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 80.0 Location: 4329 -2639 -89 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.0 Location: 4331 -2806 -89 Temperature: 42
+Omron: stopped at station2: x 4331 y -2806 mm, heading -89 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 80.0 Location: 4331 -2806 -89 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.0 Location: 4345 -2813 70 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.0 Location: 4292 -1488 80 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.0 Location: 4249 -1452 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.0 Location: 5564 -1582 0 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.0 Location: 7277 -1487 48 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.0 Location: 7266 -1507 -174 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 80.0 Location: 7041 -2090 -97 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.9 Location: 7056 -2320 -83 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.9 Location: 7022 -3218 -176 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 79.9 Location: 7022 -3218 -178 Temperature: 42
+Omron: stopped at station1: x 7022 y -3218 mm, heading -178 deg
+
+===== round 7 =====
+  belt start requested (command 56)
+  belt movement confirmed by the encoder
+Response from camera (164.18, -88.85, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 121.000 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (261.83, -165.89, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 120: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 206 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (260.64, -89.00, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+The cylinder is 506 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 121: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+  on the board: 2 of 4
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (165.56, -165.56, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 122: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 123: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 79.8 Location: 7022 -3218 -178 Temperature: 42
+>> patrolOnce Route1
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 7064 -3172 -145 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 7095 -3185 74 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 7256 -1475 104 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 7017 -1468 -178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 4423 -1522 172 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 4269 -1513 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 4328 -2632 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 4326 -2751 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.8 Location: 4326 -2794 -81 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.8 Location: 4328 -2806 -90 Temperature: 42
+Omron: stopped at station2: x 4328 y -2806 mm, heading -90 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.8 Location: 4328 -2806 -90 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.8 Location: 4330 -2795 16 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.8 Location: 4279 -1644 86 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.8 Location: 4245 -1434 -82 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.8 Location: 4860 -1568 -7 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.8 Location: 7257 -1480 9 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.8 Location: 7263 -1505 178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.7 Location: 7030 -2085 -98 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.7 Location: 7030 -2085 -98 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.7 Location: 7070 -3221 -118 Temperature: 42
+>> oneLineStatus
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 79.7 Location: 7012 -3225 -178 Temperature: 42
+Omron: stopped at station1: x 7012 y -3225 mm, heading -178 deg
+
+===== round 8 =====
+  belt start requested (command 58)
+  belt movement confirmed by the encoder
+Response from camera (262.73, -162.59, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 206 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (265.34, -85.55, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+Item seen by S1 (5 sensor samples, 1 on the belt)
+The cylinder is 510 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 129: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+  on the board: 1 of 4
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (175.24, -84.22, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+The cylinder is 505 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 130: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (169.86, -162.52, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (4 sensor samples, 1 on the belt)
+  pick 131: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 132: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Parking
+<< Status: Parking StateOfCharge: 79.6 Location: 7012 -3225 -178 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.6 Location: 7102 -3188 -93 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.6 Location: 7042 -3215 159 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.6 Location: 7288 -1471 131 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.6 Location: 7303 -1470 178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.6 Location: 4951 -1545 179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.6 Location: 4264 -1499 -92 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.6 Location: 4327 -2642 -89 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.6 Location: 4327 -2642 -89 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.6 Location: 4331 -2814 -90 Temperature: 42
+Omron: stopped at station2: x 4331 y -2814 mm, heading -90 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.6 Location: 4331 -2814 -90 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.6 Location: 4354 -2811 71 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.6 Location: 4294 -1493 83 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.6 Location: 4243 -1446 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.6 Location: 5388 -1587 -2 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.6 Location: 7276 -1479 44 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.6 Location: 7256 -1500 -178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.5 Location: 7060 -2057 -98 Temperature: 42
+>> oneLineStatus
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.5 Location: 7054 -2121 -88 Temperature: 42
+<< Status: Patrolling route Route2 once StateOfCharge: 79.5 Location: 7034 -3215 -168 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 79.5 Location: 7026 -3213 -177 Temperature: 42
+Omron: stopped at station1: x 7026 y -3213 mm, heading -177 deg
+
+===== round 9 =====
+  belt start requested (command 60)
+  belt movement confirmed by the encoder
+Response from camera (257.00, -209.78, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 206 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (259.18, -133.36, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+Item seen by S1 (5 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 138: tracking started +0.4 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (170.52, -130.38, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 139: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (164.04, -206.69, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 140: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 141: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 79.5 Location: 7026 -3213 -177 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.5 Location: 7093 -3175 -126 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.5 Location: 7057 -3189 80 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.4 Location: 7273 -1524 107 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.4 Location: 7060 -1467 -177 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.4 Location: 4270 -1503 -94 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.4 Location: 4267 -1503 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.4 Location: 4330 -2636 -89 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.4 Location: 4331 -2651 -89 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.4 Location: 4325 -2806 -91 Temperature: 42
+Omron: stopped at station2: x 4325 y -2806 mm, heading -91 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.4 Location: 4325 -2806 -91 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.4 Location: 4305 -2870 111 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.4 Location: 4281 -1494 64 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.4 Location: 4380 -1508 -14 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.4 Location: 5864 -1598 1 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.4 Location: 7299 -1483 89 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.4 Location: 7298 -1511 -150 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.4 Location: 7081 -2116 -98 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.4 Location: 7115 -2494 -83 Temperature: 42
+>> oneLineStatus
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+
+===== round 10 =====
+  belt start requested (command 62)
+  belt movement confirmed by the encoder
+Response from camera (262.32, -180.30, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (169.38, -104.67, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 147: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (266.21, -104.65, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 148: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+  on the board: 2 of 4
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (166.67, -178.27, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 149: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 150: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 79.3 Location: 7021 -3218 -177 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.3 Location: 7080 -3203 -80 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.3 Location: 7019 -3220 -176 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.3 Location: 7156 -2933 79 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.3 Location: 7286 -1476 138 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.3 Location: 6353 -1500 -177 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.3 Location: 4262 -1504 -90 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.2 Location: 4286 -1944 -87 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.2 Location: 4326 -2655 -90 Temperature: 42
+>> oneLineStatus
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.2 Location: 4332 -2804 -90 Temperature: 42
+Omron: stopped at station2: x 4332 y -2804 mm, heading -90 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.2 Location: 4332 -2804 -90 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 4359 -2812 70 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 4293 -1492 80 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 4257 -1448 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 5447 -1593 -1 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 7276 -1496 28 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 7257 -1503 -179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 7045 -2062 -99 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 7048 -2115 -74 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.2 Location: 7038 -3222 -155 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 79.2 Location: 7017 -3226 -177 Temperature: 42
+Omron: stopped at station1: x 7017 y -3226 mm, heading -177 deg
+
+===== round 11 =====
+  belt start requested (command 64)
+  belt movement confirmed by the encoder
+Response from camera (165.35, -106.30, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (256.36, -108.63, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+Item seen by S1 (6 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 156: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+  on the board: 1 of 4
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (258.65, -185.47, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 157: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (167.10, -184.44, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+Item seen by S1 (5 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 158: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 159: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 79.1 Location: 7017 -3226 -177 Temperature: 42
+>> patrolOnce Route1
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.1 Location: 7088 -3189 -128 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.1 Location: 7057 -3208 84 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.1 Location: 7265 -1486 104 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.1 Location: 7095 -1472 -178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.1 Location: 4506 -1530 174 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.1 Location: 4313 -2252 -86 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.1 Location: 4323 -2638 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 79.1 Location: 4323 -2638 -88 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.1 Location: 4332 -2805 -90 Temperature: 42
+Omron: stopped at station2: x 4332 y -2805 mm, heading -90 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 79.0 Location: 4332 -2805 -90 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 4355 -2823 64 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 4293 -1491 82 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 4246 -1466 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 5661 -1582 0 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 7258 -1479 33 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 7233 -1547 -122 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 7048 -2078 -99 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 7039 -2091 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 79.0 Location: 7058 -3221 -151 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 79.0 Location: 7029 -3224 -178 Temperature: 42
+Omron: stopped at station1: x 7029 y -3224 mm, heading -178 deg
+
+===== round 12 =====
+  belt start requested (command 66)
+  belt movement confirmed by the encoder
+Response from camera (250.16, -176.60, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (155.61, -97.07, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 165: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (251.24, -99.96, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 166: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 121.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+  on the board: 2 of 4
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (153.49, -175.81, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+Item seen by S1 (5 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 167: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 168: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Parking
+<< Parking
+<< Status: Parking StateOfCharge: 78.9 Location: 7029 -3224 -178 Temperature: 42
+>> patrolOnce Route1
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.9 Location: 7030 -3179 -153 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.9 Location: 7032 -3200 116 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.9 Location: 7286 -1603 101 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.9 Location: 7239 -1467 -179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.9 Location: 4592 -1518 177 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.9 Location: 4282 -1841 -87 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.9 Location: 4329 -2644 -88 Temperature: 42
+>> oneLineStatus
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.9 Location: 4332 -2804 -89 Temperature: 42
+Omron: stopped at station2: x 4332 y -2804 mm, heading -89 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.9 Location: 4332 -2804 -89 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.9 Location: 4341 -2825 64 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.8 Location: 4293 -1488 80 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.8 Location: 4263 -1446 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.8 Location: 5853 -1586 1 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.8 Location: 7311 -1485 57 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.8 Location: 7322 -1515 -168 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.8 Location: 7027 -2084 -102 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.8 Location: 6994 -2082 -70 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.8 Location: 7072 -3214 -158 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 78.8 Location: 7041 -3221 -178 Temperature: 42
+Omron: stopped at station1: x 7041 y -3221 mm, heading -178 deg
+
+===== round 13 =====
+  belt start requested (command 68)
+  belt movement confirmed by the encoder
+Response from camera (166.31, -54.25, 1)
+The cylinder is 537 mm from the robot: tilting the gripper 10 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (257.43, -56.64, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+The cylinder is 540 mm from the robot: tilting the gripper 10 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 174: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+  on the board: 1 of 4
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (156.37, -130.31, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 175: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (250.73, -131.86, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+Item seen by S1 (5 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 176: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 177: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 78.8 Location: 7041 -3221 -178 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.7 Location: 7108 -3176 24 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.7 Location: 7111 -3175 179 Temperature: 42
+>> oneLineStatus
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.7 Location: 7286 -1469 177 Temperature: 42
+<< Status: Patrolling route Route1 once StateOfCharge: 78.7 Location: 7286 -1469 177 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.7 Location: 5512 -1538 -179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.7 Location: 4272 -1493 -116 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.7 Location: 4324 -2398 -86 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.7 Location: 4334 -2646 -90 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.7 Location: 4324 -2810 -92 Temperature: 42
+Omron: stopped at station2: x 4324 y -2810 mm, heading -92 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.7 Location: 4324 -2810 -92 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 4254 -2011 89 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 4285 -1484 66 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 4261 -1442 -84 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 5902 -1592 1 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 7305 -1492 62 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 7277 -1502 -164 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 7039 -2072 -100 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 7055 -2308 -84 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.7 Location: 7028 -3230 -175 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 78.7 Location: 7028 -3231 -177 Temperature: 42
+Omron: stopped at station1: x 7028 y -3231 mm, heading -177 deg
+
+===== round 14 =====
+  belt start requested (command 70)
+  belt movement confirmed by the encoder
+Response from camera (273.11, -189.30, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 206 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (271.56, -112.96, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+Item seen by S1 (6 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 183: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+  on the board: 1 of 4
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (178.94, -114.04, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 184: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (180.24, -191.80, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+Item seen by S1 (5 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 185: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 186: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 78.6 Location: 7028 -3231 -177 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.6 Location: 7164 -3202 114 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.6 Location: 7137 -3213 173 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.6 Location: 7147 -3020 85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.6 Location: 7286 -1488 128 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.5 Location: 6678 -1497 -178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.5 Location: 4568 -1590 166 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.5 Location: 4264 -1497 -90 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.5 Location: 4314 -2660 -90 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.5 Location: 4314 -2660 -90 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.5 Location: 4330 -2807 -89 Temperature: 42
+Omron: stopped at station2: x 4330 y -2807 mm, heading -89 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.5 Location: 4330 -2807 -89 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 4373 -2810 79 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 4290 -1491 80 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 4281 -1473 -19 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 5601 -1579 0 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 7304 -1489 68 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 7274 -1495 -171 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 7052 -2073 -98 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 7064 -2325 -86 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.5 Location: 7027 -3213 -175 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 78.5 Location: 7027 -3213 -177 Temperature: 42
+Omron: stopped at station1: x 7027 y -3213 mm, heading -177 deg
+
+===== round 15 =====
+  belt start requested (command 72)
+  belt movement confirmed by the encoder
+Response from camera (240.29, -125.67, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (231.84, -201.67, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+Item seen by S1 (6 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 192: tracking started +0.4 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 206 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (147.53, -121.96, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+Item seen by S1 (5 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 193: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (139.57, -201.21, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+Item seen by S1 (6 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 194: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 195: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 78.4 Location: 7027 -3213 -177 Temperature: 42
+>> patrolOnce Route1
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.4 Location: 7090 -3172 -132 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.4 Location: 7018 -3195 133 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.4 Location: 7261 -1497 104 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.4 Location: 7310 -1456 180 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.4 Location: 4957 -1540 179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.4 Location: 4271 -1507 -90 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.4 Location: 4329 -2653 -89 Temperature: 42
+>> oneLineStatus
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.4 Location: 4329 -2806 -89 Temperature: 42
+Omron: stopped at station2: x 4329 y -2806 mm, heading -89 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.3 Location: 4329 -2806 -89 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 4345 -2827 79 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 4286 -1496 73 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 4258 -1459 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 6895 -1517 4 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 7282 -1487 37 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 7300 -1510 -179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 7024 -2093 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 7022 -2093 -80 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.3 Location: 7055 -3217 -157 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 78.3 Location: 7042 -3217 -177 Temperature: 42
+Omron: stopped at station1: x 7042 y -3217 mm, heading -177 deg
+
+===== round 16 =====
+  belt start requested (command 74)
+  belt movement confirmed by the encoder
+Response from camera (257.98, -100.42, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (254.81, -177.19, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+Item seen by S1 (6 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 201: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (161.72, -174.13, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+Item seen by S1 (5 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 202: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (166.19, -97.87, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 203: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 204: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Parking
+<< Status: Parking StateOfCharge: 78.2 Location: 7042 -3217 -177 Temperature: 42
+>> patrolOnce Route1
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.2 Location: 7096 -3184 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.2 Location: 7030 -3209 180 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.2 Location: 7269 -1989 88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.2 Location: 7308 -1460 178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.2 Location: 6085 -1517 -178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.2 Location: 4286 -1488 -167 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.2 Location: 4295 -1972 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.2 Location: 4332 -2656 -90 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.2 Location: 4332 -2804 -90 Temperature: 42
+Omron: stopped at station2: x 4332 y -2804 mm, heading -90 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.2 Location: 4332 -2804 -90 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.2 Location: 4351 -2832 84 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.2 Location: 4271 -1638 83 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.2 Location: 4252 -1444 -82 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.2 Location: 5084 -1585 -3 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.1 Location: 7279 -1473 15 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.1 Location: 7210 -1576 -120 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.1 Location: 7059 -2033 -100 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.1 Location: 7065 -2133 -77 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.1 Location: 7069 -3225 -124 Temperature: 42
+>> oneLineStatus
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 78.1 Location: 7029 -3221 -178 Temperature: 42
+Omron: stopped at station1: x 7029 y -3221 mm, heading -178 deg
+
+===== round 17 =====
+  belt start requested (command 76)
+  belt movement confirmed by the encoder
+Response from camera (263.18, -102.08, 1)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (261.42, -177.88, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 210: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (172.13, -99.62, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 211: tracking started +0.0 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (161.06, -174.79, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+Item seen by S1 (6 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 212: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=3 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 213: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Status: Parking StateOfCharge: 78.0 Location: 7029 -3221 -178 Temperature: 42
+>> patrolOnce Route1
+<< Parking
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.0 Location: 7035 -3188 -151 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.0 Location: 7022 -3207 179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.0 Location: 7310 -2041 91 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.0 Location: 7314 -1471 178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.0 Location: 5387 -1534 -178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.0 Location: 4310 -1482 -102 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.0 Location: 4328 -2619 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 78.0 Location: 4329 -2636 -88 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.0 Location: 4331 -2804 -89 Temperature: 42
+Omron: stopped at station2: x 4331 y -2804 mm, heading -89 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 78.0 Location: 4331 -2804 -89 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 4335 -2834 24 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 4279 -1633 85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 4265 -1463 -82 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 5809 -1561 1 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 7247 -1486 7 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 7265 -1499 178 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 7038 -2091 -99 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 7038 -2091 -99 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 78.0 Location: 7094 -3207 -107 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 78.0 Location: 7039 -3218 -177 Temperature: 42
+Omron: stopped at station1: x 7039 y -3218 mm, heading -177 deg
+
+===== round 18 =====
+  belt start requested (command 78)
+  belt movement confirmed by the encoder
+Response from camera (168.51, -70.64, 1)
+The cylinder is 520 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (257.11, -70.38, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+The cylinder is 525 mm from the robot: tilting the gripper 10 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 219: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+  on the board: 1 of 4
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (251.52, -146.18, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 220: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (157.89, -143.30, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+Item seen by S1 (6 sensor samples, 1 on the belt)
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+  pick 221: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 3 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (5 sensor samples, 1 on the belt)
+  pick 222: tracking started +0.4 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Parking
+<< Status: Parking StateOfCharge: 77.9 Location: 7039 -3218 -177 Temperature: 42
+>> patrolOnce Route1
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.9 Location: 7072 -3203 -167 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.9 Location: 7136 -3019 77 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.8 Location: 7289 -1470 134 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.8 Location: 5072 -1547 180 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.8 Location: 4286 -1500 -179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.8 Location: 4315 -2344 -87 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.8 Location: 4326 -2631 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.8 Location: 4324 -2761 -88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.8 Location: 4325 -2776 -87 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 77.8 Location: 4327 -2808 -90 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 4341 -2804 65 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 4292 -1496 84 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 4252 -1444 -85 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 5564 -1594 0 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 7290 -1487 64 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 7271 -1499 -177 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 7043 -1999 -102 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 7022 -2048 -74 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route2 once StateOfCharge: 77.8 Location: 7057 -3223 -158 Temperature: 42
+<< Finished patrolling route Route2
+Omron: Route2 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route2 StateOfCharge: 77.8 Location: 7036 -3225 -177 Temperature: 42
+Omron: stopped at station1: x 7036 y -3225 mm, heading -177 deg
+
+===== round 19 =====
+  belt start requested (command 80)
+  belt movement confirmed by the encoder
+Response from camera (174.74, -77.72, 1)
+The cylinder is 512 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 1 transferred to the belt
+Response from camera (265.48, -155.01, 1)
+station1: waiting for 15 cm of belt travel before cylinder 2
+1. Activates and opens the gripper
+Item seen by S1 (5 sensor samples, 1 on the belt)
+2. Going to OVER-OMRON
+  pick 228: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 1 of 4
+5. Closing the gripper
+Gripper-position: 206 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 2 transferred to the belt
+Response from camera (173.05, -154.18, 1)
+station1: waiting for 15 cm of belt travel before cylinder 3
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 229: tracking started +0.2 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 44.929 mm
+  on the board: 2 of 4
+5. Closing the gripper
+Gripper-position: 205 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 3 transferred to the belt
+Response from camera (264.59, -80.01, 1)
+station1: waiting for 15 cm of belt travel before cylinder 4
+The cylinder is 516 mm from the robot: tilting the gripper 5 degrees outward
+1. Activates and opens the gripper
+2. Going to OVER-OMRON
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 230: tracking started +0.3 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+3. Going over the cylinder of Z = 131.334 mm
+4. Lowering to Z = 49.929 mm
+5. Closing the gripper
+Gripper-position: 207 Status: ObjectStatus.STOPPED_INNER_OBJECT
+6. Lifts the cylinder straight up at the pick-up location
+  on the board: 3 of 4
+7. Moves from the waypoint above the Omron to a position above the conveyor belt
+8. Lowers the cylinder onto the belt
+9. Opening the gripper
+10. Lifting the gripper from the belt
+Plukk og plassering fullført.
+station1: 4 transferred to the belt
+Response from camera (0.00, 0.00, 0)
+station1: all 4 cylinders fed. Waiting for station2 to finish the board before Route1.
+Item seen by S1 (6 sensor samples, 1 on the belt)
+  pick 231: tracking started +0.1 mm from planned tick; gripper OBJ at close=2, after lift=2 (log only)
+  on the board: 4 of 4
+station2: all 4 cylinders confirmed on the board
+Omron: opening a fresh ARCL connection for Route1 to station2
+Connected to ARCL
+>> oneLineStatus
+<< Parking
+<< Parking
+<< Status: Parking StateOfCharge: 77.7 Location: 7036 -3225 -177 Temperature: 42
+>> patrolOnce Route1
+<< Parking
+<< Interrupted: Parking
+<< Patrolling route Route1 once
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.7 Location: 7085 -3206 -166 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.7 Location: 7030 -3217 179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.7 Location: 7253 -2065 88 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.7 Location: 7309 -1465 177 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.7 Location: 5445 -1539 -179 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.7 Location: 4267 -1494 -108 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.7 Location: 4329 -2640 -89 Temperature: 42
+>> oneLineStatus
+<< Status: Patrolling route Route1 once StateOfCharge: 77.7 Location: 4329 -2640 -89 Temperature: 42
+<< Finished patrolling route Route1
+Omron: Route1 completed
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 77.7 Location: 4332 -2814 -89 Temperature: 42
+Omron: stopped at station2: x 4332 y -2814 mm, heading -89 deg
+Omron: opening a fresh ARCL connection for Route2 to station1
+Connected to ARCL
+>> oneLineStatus
+<< Status: Finished patrolling route Route1 StateOfCharge: 77.6 Location: 4332 -2814 -89 Temperature: 42
+>> patrolOnce Route2
+<< Patrolling route Route2 once
+
+Stopped by Ctrl+C.
+>> stop
